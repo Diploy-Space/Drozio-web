@@ -12,6 +12,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->command('drojio:prune-idempotency-keys')->daily();
+        $schedule->command('quick:process-escalations')->everyTenSeconds()->withoutOverlapping();
         $schedule->command('quick:release-expired-reservations')->everyMinute()->withoutOverlapping();
     }
 

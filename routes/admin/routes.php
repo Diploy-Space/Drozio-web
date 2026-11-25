@@ -1058,6 +1058,19 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
             Route::post('{id}/status', 'updateStatus')->whereNumber('id')->name('status');
         });
 
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\EscalationStepController::class)->prefix('escalation-steps')->as('escalation-steps.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('save/{id?}', 'save')->whereNumber('id')->name('save');
+            Route::delete('{id}', 'delete')->whereNumber('id')->name('delete');
+        });
+
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\EscalationProviderController::class)->prefix('escalation-providers')->as('escalation-providers.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('{provider}', 'save')->name('save');
+        });
+
+        Route::get('escalation-history', [\App\Http\Controllers\Admin\QuickDelivery\EscalationHistoryController::class, 'index'])->name('escalation-history.index');
+
         Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickInventoryController::class)->prefix('stores/{storeId}/inventory')->as('inventory.')->whereNumber('storeId')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'save')->name('save');
