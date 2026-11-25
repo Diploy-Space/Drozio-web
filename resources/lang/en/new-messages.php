@@ -2462,4 +2462,12 @@ return [
     'This product is not available for quick delivery' => 'This product is not available for quick delivery',
     'Your quick cart has items from another store. Clear it to switch stores' => 'Your quick cart has items from another store. Clear it to switch stores',
     'Your quick cart is empty' => 'Your quick cart is empty',
+    'A reason is required to reject an order' => 'A reason is required to reject an order',
+    'Accepting orders must be on or off' => 'Accepting orders must be on or off',
+    'Preparation time cannot exceed 120 minutes' => 'Preparation time cannot exceed 120 minutes',
+    'Preparation time must be at least 1 minute' => 'Preparation time must be at least 1 minute',
+    'Reason is too long' => 'Reason is too long',
+    'Reason is too short' => 'Reason is too short',
+    'This order cannot move to that status from its current status' => 'This order cannot move to that status from its current status',
+    'Your shop is not enrolled in quick delivery' => 'Your shop is not enrolled in quick delivery',
 ];
