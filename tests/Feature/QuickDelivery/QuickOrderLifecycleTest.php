@@ -4,15 +4,21 @@ namespace Tests\Feature\QuickDelivery;
 
 use App\Models\QuickOrderMeta;
 use App\Models\QuickReservation;
+use App\Services\New\QuickDelivery\QuickOrderCoreSyncService;
 use App\Services\New\QuickDelivery\QuickOrderMetaService;
 use App\Services\New\QuickDelivery\QuickReservationService;
+use ReflectionClass;
 use Tests\TestCase;
 
 class QuickOrderLifecycleTest extends TestCase
 {
     private function service(): QuickOrderMetaService
     {
-        return new QuickOrderMetaService(new QuickOrderMeta(), new QuickReservationService(new QuickReservation()));
+        return new QuickOrderMetaService(
+            new QuickOrderMeta(),
+            new QuickReservationService(new QuickReservation()),
+            (new ReflectionClass(QuickOrderCoreSyncService::class))->newInstanceWithoutConstructor(),
+        );
     }
 
     public function test_the_happy_path_transitions_are_allowed_in_order(): void

@@ -2514,4 +2514,12 @@ return [
     'Template name may only contain lowercase letters, numbers and underscores' => 'Template name may only contain lowercase letters, numbers and underscores',
     'Voice call (Twilio)' => 'Voice call (Twilio)',
     'WhatsApp (Meta Cloud API)' => 'WhatsApp (Meta Cloud API)',
+    'A product in your cart is not sold by this store' => 'A product in your cart is not sold by this store',
+    'Delivery address is required' => 'Delivery address is required',
+    'Only cash on delivery is available for quick delivery' => 'Only cash on delivery is available for quick delivery',
+    'Order note is too long' => 'Order note is too long',
+    'The selected address has no map location' => 'The selected address has no map location',
+    'This order can no longer be cancelled' => 'This order can no longer be cancelled',
+    'We could not place your order. Please try again' => 'We could not place your order. Please try again',
+    'Your quick cart cannot be placed. Check the quote for details' => 'Your quick cart cannot be placed. Check the quote for details',
 ];

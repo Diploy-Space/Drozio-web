@@ -32,7 +32,11 @@ class QuickOrderMetaService extends BaseService
 
     private const CUSTOMER_CANCELLABLE = [QuickOrderMeta::STATUS_PLACED, QuickOrderMeta::STATUS_ACCEPTED];
 
-    public function __construct(QuickOrderMeta $quickOrderMeta, private readonly QuickReservationService $reservationService)
+    public function __construct(
+        QuickOrderMeta $quickOrderMeta,
+        private readonly QuickReservationService $reservationService,
+        private readonly QuickOrderCoreSyncService $coreSyncService,
+    )
     {
         parent::__construct($quickOrderMeta);
     }
@@ -92,6 +96,24 @@ class QuickOrderMetaService extends BaseService
         });
     }
 
+    public function getListForCustomer(int $customerId, int $dataLimit = 10, ?int $page = null, array $relations = []): LengthAwarePaginator
+    {
+        return $this->query()
+            ->with($relations)
+            ->whereHas('order', fn (Builder $order) => $order->where('customer_id', (string) $customerId))
+            ->latest('id')
+            ->paginate(perPage: $dataLimit, page: $page);
+    }
+
+    public function findForCustomer(int $orderId, int $customerId, array $relations = []): ?Model
+    {
+        return $this->query()
+            ->with($relations)
+            ->where('order_id', $orderId)
+            ->whereHas('order', fn (Builder $order) => $order->where('customer_id', (string) $customerId))
+            ->first();
+    }
+
     public function canTransition(string $from, string $to): bool
     {
         return in_array($to, self::TRANSITIONS[$from] ?? [], true);
@@ -134,6 +156,7 @@ class QuickOrderMetaService extends BaseService
                     : ($to === QuickOrderMeta::STATUS_DELIVERED ? $this->reservationService->commit($meta->reservation_group) : null);
             }
 
+            $this->coreSyncService->sync($orderId, $to);
             $this->recordEvent($orderId, 'order_'.$to, $actorType, $actorId, $note);
 
             return $meta->refresh();

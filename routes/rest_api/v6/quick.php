@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\RestAPI\v6\Customer\Quick\CartController;
+use App\Http\Controllers\RestAPI\v6\Customer\Quick\OrderController;
 use App\Http\Controllers\RestAPI\v6\Customer\Quick\StoreController;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,12 @@ Route::middleware(['auth:api', 'feature:quick_delivery'])->prefix('quick')->grou
         Route::delete('cart/items/{itemId}', 'removeItem')->whereNumber('itemId');
         Route::post('checkout/quote', 'quote');
     });
+});
+
+Route::middleware(['auth:api', 'feature:quick_delivery'])->prefix('quick/orders')->controller(OrderController::class)->group(function () {
+    Route::post('/', 'place')->middleware('idempotent:required');
+    Route::get('/', 'getList');
+    Route::get('{orderId}', 'find')->whereNumber('orderId');
+    Route::get('{orderId}/timeline', 'getTimeline')->whereNumber('orderId');
+    Route::post('{orderId}/cancel', 'cancel')->whereNumber('orderId')->middleware('idempotent');
 });
