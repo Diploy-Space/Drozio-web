@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\AI\app\Http\Controllers\Admin\AiJobController;
 use Modules\AI\app\Http\Controllers\Admin\Blog\BlogController;
 use Modules\AI\app\Http\Controllers\Admin\ProductController;
 use Modules\AI\app\Http\Controllers\Admin\SettingController;
@@ -60,6 +61,15 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
                 Route::post('vendors-usage-limits/update', 'updateVendorUsagesLimit')->name('vendors-usage-limits-update');
                 Route::get('customers-usage-limits', 'getCustomerUsagesLimitView')->name('customers-usage-limits');
                 Route::post('customers-usage-limits/update', 'updateCustomerUsagesLimit')->name('customers-usage-limits-update');
+            });
+
+            Route::controller(AiJobController::class)->prefix('ai-jobs')->as('ai-jobs.')->group(function () {
+                Route::get('settings', 'settings')->name('settings');
+                Route::post('settings', 'saveSettings')->name('settings.save');
+                Route::get('provider', 'provider')->name('provider');
+                Route::post('provider', 'saveProvider')->name('provider.save');
+                Route::get('usage', 'usage')->name('usage');
+                Route::post('usage/grant', 'grant')->name('usage.grant');
             });
         });
     });

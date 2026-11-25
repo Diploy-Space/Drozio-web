@@ -55,6 +55,9 @@ class AdminScreensRenderTest extends TestCase
             'escalation history' => ['admin.settings.quick-delivery.escalation-history.index'],
             'quick riders' => ['admin.settings.quick-delivery.riders.index'],
             'dispatch board' => ['admin.settings.quick-delivery.dispatch-board.index'],
+            'ai job settings' => ['admin.settings.third-party.ai-setting.ai-jobs.settings'],
+            'ai image provider' => ['admin.settings.third-party.ai-setting.ai-jobs.provider'],
+            'ai usage' => ['admin.settings.third-party.ai-setting.ai-jobs.usage'],
         ];
     }
 

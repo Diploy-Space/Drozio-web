@@ -311,7 +311,7 @@ class AppServiceProvider extends ServiceProvider
                 ->withoutOverlapping()
                 ->runInBackground();
 
-            $schedule->command('queue:work --queue=high,quick_escalation,default,low --stop-when-empty --tries=3 --max-time=55')
+            $schedule->command('queue:work --queue=high,quick_escalation,ai_jobs,default,low --stop-when-empty --tries=3 --max-time=55')
                 ->everyMinute()
                 ->withoutOverlapping()
                 ->runInBackground();
