@@ -1044,6 +1044,27 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
         });
     });
 
+    Route::group(['prefix' => 'settings/quick-delivery', 'as' => 'settings.quick-delivery.', 'middleware' => ['module:settings.system']], function () {
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\ServiceZoneController::class)->prefix('zones')->as('zones.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('save/{id?}', 'save')->whereNumber('id')->name('save');
+            Route::delete('{id}', 'delete')->whereNumber('id')->name('delete');
+        });
+
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickStoreController::class)->prefix('stores')->as('stores.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('form/{id?}', 'form')->whereNumber('id')->name('form');
+            Route::post('save/{id?}', 'save')->whereNumber('id')->name('save');
+            Route::post('{id}/status', 'updateStatus')->whereNumber('id')->name('status');
+        });
+
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickInventoryController::class)->prefix('stores/{storeId}/inventory')->as('inventory.')->whereNumber('storeId')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'save')->name('save');
+            Route::delete('{id}', 'delete')->whereNumber('id')->name('delete');
+        });
+    });
+
     Route::group(['prefix' => 'settings/business-settings', 'as' => 'settings.business-settings.'], function () {
         Route::group(['middleware' => ['module:settings.business']], function () {
             Route::group(['prefix' => 'web-config', 'as' => 'web-config.'], function () {

@@ -1,0 +1,10 @@
+<div class="position-relative nav--tab-wrapper mb-4">
+    <ul class="nav nav-pills nav--tab">
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/quick-delivery/zones*') ? 'active' : '' }}" href="{{ route('admin.settings.quick-delivery.zones.index') }}">{{ translate('Service Zones') }}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/quick-delivery/stores*') ? 'active' : '' }}" href="{{ route('admin.settings.quick-delivery.stores.index') }}">{{ translate('Quick Stores') }}</a>
+        </li>
+    </ul>
+</div>
