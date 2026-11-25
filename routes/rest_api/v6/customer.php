@@ -25,6 +25,7 @@ use App\Http\Controllers\RestAPI\v6\Customer\DigitalCatalogueController;
 use App\Http\Controllers\RestAPI\v6\Customer\DigitalProductDownloadController;
 use App\Http\Controllers\RestAPI\v6\Customer\GuestController;
 use App\Http\Controllers\RestAPI\v6\Customer\LoyaltyController;
+use App\Http\Controllers\RestAPI\v6\Customer\RewardsController;
 use App\Http\Controllers\RestAPI\v6\Customer\NotificationController;
 use App\Http\Controllers\RestAPI\v6\Customer\OrderActionController;
 use App\Http\Controllers\RestAPI\v6\Customer\OrderController;
@@ -370,4 +371,9 @@ Route::prefix('products')->controller(ProductController::class)->group(function 
     Route::get('{slug}/related', 'getRelated');
     Route::get('{slug}/counts', 'getCounts');
     Route::get('{slug}', 'find');
+});
+
+Route::controller(RewardsController::class)->prefix('rewards')->middleware('auth:api')->group(function () {
+    Route::get('balance', 'getBalance');
+    Route::get('ledger', 'getLedger');
 });

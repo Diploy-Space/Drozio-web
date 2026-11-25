@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\RestAPI\v6\Shared\ConfigController;
 use App\Http\Controllers\RestAPI\v6\Shared\MapController;
+use App\Http\Controllers\RestAPI\v6\Shared\OrderEventController;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Route;
 
@@ -20,3 +21,7 @@ Route::controller(MapController::class)
         Route::get('places/{placeid}', 'findPlace');
         Route::get('distance', 'getDistance');
     });
+
+Route::get('orders/{orderId}/events', [OrderEventController::class, 'getEvents'])
+    ->whereNumber('orderId')
+    ->middleware('throttle:60,1');
