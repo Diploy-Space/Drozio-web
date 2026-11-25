@@ -1,0 +1,2266 @@
+{
+    "info": {
+        "name": "DROJIO API v6 - Quick Delivery, KYC, Riders, AI Jobs, Rewards",
+        "description": "Generated from the live route table and request classes. Set base_url and the three token variables, then run.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8080"
+        },
+        {
+            "key": "customer_token",
+            "value": ""
+        },
+        {
+            "key": "seller_token",
+            "value": ""
+        },
+        {
+            "key": "rider_token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Vendor KYC",
+            "item": [
+                {
+                    "name": "POST /api/v6/drojio/vendor/verification/documents",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/documents",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "documents"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "document_type",
+                                    "value": "pan_card",
+                                    "type": "text",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "document",
+                                    "type": "file",
+                                    "disabled": false
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/verification/documents/{id}/file",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/documents/:id/file",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "documents",
+                                ":id",
+                                "file"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/verification/profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "profile"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v6/drojio/vendor/verification/profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/profile",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "profile"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"business_type\": \"business type\",\n    \"legal_name\": \"legal name\",\n    \"trade_name\": \"trade name\",\n    \"registration_type\": \"gst\",\n    \"gst_number\": \"gst number\",\n    \"pan_number\": \"pan number\",\n    \"pan_holder_name\": \"pan holder name\",\n    \"pan_dob\": \"pan dob\",\n    \"verification_mode\": \"online\",\n    \"business_address_line1\": \"business address line1\",\n    \"business_address_line2\": \"business address line2\",\n    \"business_city\": \"business city\",\n    \"business_state\": \"business state\",\n    \"business_pincode\": \"business pincode\",\n    \"business_country\": \"business country\",\n    \"bank_account_name\": \"bank account name\",\n    \"bank_name\": \"bank name\",\n    \"bank_branch\": \"bank branch\",\n    \"bank_account_no\": \"bank account no\",\n    \"bank_ifsc\": \"bank ifsc\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/verification/requirements",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/requirements",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "requirements"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/verification/resubmit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/resubmit",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "resubmit"
+                            ],
+                            "variable": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/verification/status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/status",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "status"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/verification/submit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/submit",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "submit"
+                            ],
+                            "variable": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/verification/verify-online",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/verification/verify-online",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "verification",
+                                "verify-online"
+                            ],
+                            "variable": []
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Quick Delivery - Customer",
+            "item": [
+                {
+                    "name": "GET /api/v6/quick/cart",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/cart",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "cart"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/quick/cart/items",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/cart/items",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "cart",
+                                "items"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"store_id\": 1,\n    \"product_id\": 1,\n    \"quantity\": \"1\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE /api/v6/quick/cart/items/{itemId}",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/cart/items/:itemId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "cart",
+                                "items",
+                                ":itemId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "itemId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "PATCH /api/v6/quick/cart/items/{itemId}",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/cart/items/:itemId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "cart",
+                                "items",
+                                ":itemId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "itemId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"quantity\": \"1\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/quick/checkout/quote",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/checkout/quote",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "checkout",
+                                "quote"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"latitude\": 1.5,\n    \"longitude\": 1.5\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/orders",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/orders",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "orders"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/quick/orders",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "required"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/orders",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "orders"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"address_id\": \"1\",\n    \"payment_method\": \"cash_on_delivery\",\n    \"order_note\": \"order note\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/orders/{orderId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/orders/:orderId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "orders",
+                                ":orderId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/quick/orders/{orderId}/cancel",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/orders/:orderId/cancel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "orders",
+                                ":orderId",
+                                "cancel"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"reason\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/orders/{orderId}/live-location",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/orders/:orderId/live-location",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "orders",
+                                ":orderId",
+                                "live-location"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/orders/{orderId}/timeline",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/orders/:orderId/timeline",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "orders",
+                                ":orderId",
+                                "timeline"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/products/{productId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/products/:productId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "products",
+                                ":productId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "productId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/quick/serviceability",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/serviceability",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "serviceability"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"latitude\": 1.5,\n    \"longitude\": 1.5,\n    \"pincode\": \"pincode\",\n    \"limit\": \"1\",\n    \"offset\": \"1\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/stores",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/stores",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "stores"
+                            ],
+                            "variable": [],
+                            "query": [
+                                {
+                                    "key": "latitude",
+                                    "value": "1.5",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "longitude",
+                                    "value": "1.5",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "pincode",
+                                    "value": "pincode",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "offset",
+                                    "value": "1",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/stores/{storeId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/stores/:storeId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "stores",
+                                ":storeId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "storeId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/quick/stores/{storeId}/products",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/quick/stores/:storeId/products",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "quick",
+                                "stores",
+                                ":storeId",
+                                "products"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "storeId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Quick Delivery - Vendor",
+            "item": [
+                {
+                    "name": "GET /api/v6/drojio/vendor/quick/orders",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/quick/orders",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "quick",
+                                "orders"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/quick/orders/{orderId}/accept",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/quick/orders/:orderId/accept",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "quick",
+                                "orders",
+                                ":orderId",
+                                "accept"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/quick/orders/{orderId}/ready",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/quick/orders/:orderId/ready",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "quick",
+                                "orders",
+                                ":orderId",
+                                "ready"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/quick/orders/{orderId}/reject",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/quick/orders/:orderId/reject",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "quick",
+                                "orders",
+                                ":orderId",
+                                "reject"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"3\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/quick/settings",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/quick/settings",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "quick",
+                                "settings"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v6/drojio/vendor/quick/settings",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/quick/settings",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "quick",
+                                "settings"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"is_accepting_orders\": true,\n    \"opens_at\": \"2026-01-31\",\n    \"closes_at\": \"2026-01-31\",\n    \"prep_time_minutes\": \"1\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Rider (Delivery Partner)",
+            "item": [
+                {
+                    "name": "GET /api/v6/delivery/availability",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/availability",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "availability"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "PUT /api/v6/delivery/availability",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/availability",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "availability"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"is_online\": true,\n    \"latitude\": 1.5,\n    \"longitude\": 1.5\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/delivery/offers",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/offers",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "offers"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/offers/{offerId}/accept",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/offers/:offerId/accept",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "offers",
+                                ":offerId",
+                                "accept"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "offerId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/offers/{offerId}/reject",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/offers/:offerId/reject",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "offers",
+                                ":offerId",
+                                "reject"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "offerId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"reason\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/delivery/tasks/{taskId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/tasks/:taskId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "tasks",
+                                ":taskId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "taskId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/tasks/{taskId}/arrived-pickup",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/tasks/:taskId/arrived-pickup",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "tasks",
+                                ":taskId",
+                                "arrived-pickup"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "taskId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/tasks/{taskId}/delivery-otp/verify",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/tasks/:taskId/delivery-otp/verify",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "tasks",
+                                ":taskId",
+                                "delivery-otp",
+                                "verify"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "taskId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"code\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/tasks/{taskId}/location",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/tasks/:taskId/location",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "tasks",
+                                ":taskId",
+                                "location"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "taskId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"latitude\": 1.5,\n    \"longitude\": 1.5,\n    \"accuracy\": \"0\",\n    \"heading\": 1.5,\n    \"speed\": \"0\",\n    \"recorded_at\": \"2026-01-31\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/tasks/{taskId}/pickup-confirm",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/tasks/:taskId/pickup-confirm",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "tasks",
+                                ":taskId",
+                                "pickup-confirm"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "taskId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"code\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/delivery/tasks/{taskId}/proof",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{rider_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/delivery/tasks/:taskId/proof",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "delivery",
+                                "tasks",
+                                ":taskId",
+                                "proof"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "taskId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"image\": [],\n    \"failure_reason\": \"3\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "AI Image and Catalogue Jobs",
+            "item": [
+                {
+                    "name": "GET /api/v6/drojio/vendor/ai/assets/{assetId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/assets/:assetId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "assets",
+                                ":assetId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "assetId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/ai/catalogue-jobs",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/catalogue-jobs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "catalogue-jobs"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "notes",
+                                    "value": "notes",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "name_hint",
+                                    "value": "name hint",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "category_hint",
+                                    "value": "category hint",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "language",
+                                    "value": "language",
+                                    "type": "text",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/ai/catalogue-jobs/{jobId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/catalogue-jobs/:jobId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "catalogue-jobs",
+                                ":jobId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "jobId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "PATCH /api/v6/drojio/vendor/ai/catalogue-jobs/{jobId}",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/catalogue-jobs/:jobId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "catalogue-jobs",
+                                ":jobId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "jobId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"3\",\n    \"description\": \"description\",\n    \"brand\": \"brand\",\n    \"category_id\": \"1\",\n    \"attributes\": [],\n    \"tags\": [],\n    \"extracted\": []\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/ai/catalogue-jobs/{jobId}/approve",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/catalogue-jobs/:jobId/approve",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "catalogue-jobs",
+                                ":jobId",
+                                "approve"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "jobId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/ai/image-jobs",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/image-jobs",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "image-jobs"
+                            ],
+                            "variable": []
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "image",
+                                    "type": "file",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "mode",
+                                    "value": "white_background",
+                                    "type": "text",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "product_id",
+                                    "value": "1",
+                                    "type": "text",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/ai/jobs/{jobId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/jobs/:jobId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "jobs",
+                                ":jobId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "jobId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/ai/jobs/{jobId}/approve",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/jobs/:jobId/approve",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "jobs",
+                                ":jobId",
+                                "approve"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "jobId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"apply_to\": \"gallery\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/drojio/vendor/ai/jobs/{jobId}/regenerate",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/jobs/:jobId/regenerate",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "jobs",
+                                ":jobId",
+                                "regenerate"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "jobId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/drojio/vendor/ai/usage",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/drojio/vendor/ai/usage",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "drojio",
+                                "vendor",
+                                "ai",
+                                "usage"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Rewards",
+            "item": [
+                {
+                    "name": "GET /api/v6/rewards/balance",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/rewards/balance",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "rewards",
+                                "balance"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/rewards/ledger",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/rewards/ledger",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "rewards",
+                                "ledger"
+                            ],
+                            "variable": [],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "offset",
+                                    "value": "1",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "entry_type",
+                                    "value": "credit",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "start_date",
+                                    "value": "2026-01-31",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "end_date",
+                                    "value": "2026-01-31",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Order Events",
+            "item": [
+                {
+                    "name": "GET /api/v6/orders/{orderId}/events",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/orders/:orderId/events",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "orders",
+                                ":orderId",
+                                "events"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
