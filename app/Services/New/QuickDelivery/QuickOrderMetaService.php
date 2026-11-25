@@ -4,6 +4,7 @@ namespace App\Services\New\QuickDelivery;
 
 use App\Models\QuickOrderEvent;
 use App\Models\QuickOrderMeta;
+use App\Models\RiderAssignment;
 use App\Services\BaseService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -149,6 +150,13 @@ class QuickOrderMetaService extends BaseService
             };
 
             $meta->update($updates);
+
+            if (in_array($to, [QuickOrderMeta::STATUS_CANCELLED, QuickOrderMeta::STATUS_REJECTED], true)) {
+                RiderAssignment::query()
+                    ->where('order_id', $orderId)
+                    ->whereIn('status', [RiderAssignment::STATUS_OFFERED, ...RiderAssignment::ACTIVE_STATUSES])
+                    ->update(['status' => RiderAssignment::STATUS_CANCELLED, 'active_slot' => null]);
+            }
 
             if ($meta->reservation_group !== null) {
                 in_array($to, [QuickOrderMeta::STATUS_CANCELLED, QuickOrderMeta::STATUS_REJECTED], true)

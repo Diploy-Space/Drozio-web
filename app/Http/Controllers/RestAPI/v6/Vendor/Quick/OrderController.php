@@ -37,7 +37,7 @@ class OrderController extends BaseApiController
         $orders = $this->orderMetaService->getList(
             dataLimit: $args['limit'],
             page: $args['offset'],
-            relations: ['order.details'],
+            relations: ['order.details', 'assignments.rider'],
             filters: $filters,
         );
 
@@ -98,7 +98,7 @@ class OrderController extends BaseApiController
 
         return $this->responseFormatter(
             config: config('response.data_updated'),
-            content: ['data' => new OrderResource($updated->load('order.details'))],
+            content: ['data' => new OrderResource($updated->load(['order.details', 'assignments.rider']))],
         );
     }
 

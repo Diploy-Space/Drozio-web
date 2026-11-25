@@ -1071,6 +1071,16 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
 
         Route::get('escalation-history', [\App\Http\Controllers\Admin\QuickDelivery\EscalationHistoryController::class, 'index'])->name('escalation-history.index');
 
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickRiderController::class)->prefix('riders')->as('riders.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('{id}', 'save')->whereNumber('id')->name('save');
+        });
+
+        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\DispatchBoardController::class)->prefix('dispatch-board')->as('dispatch-board.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('{id}/release', 'release')->whereNumber('id')->name('release');
+        });
+
         Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickInventoryController::class)->prefix('stores/{storeId}/inventory')->as('inventory.')->whereNumber('storeId')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'save')->name('save');

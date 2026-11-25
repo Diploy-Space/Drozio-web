@@ -55,6 +55,11 @@ class QuickOrderMeta extends Model
         return $this->belongsTo(QuickStore::class, 'quick_store_id');
     }
 
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(RiderAssignment::class, 'order_id', 'order_id')->orderBy('id');
+    }
+
     public function events(): HasMany
     {
         return $this->hasMany(QuickOrderEvent::class, 'order_id', 'order_id')->orderBy('id');

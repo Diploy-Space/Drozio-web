@@ -33,6 +33,15 @@ class OrderResource extends JsonResource
             'cancel_reason' => $this->cancel_reason,
             'refund_required' => $this->refund_required,
             'can_cancel' => in_array($this->status, ['placed', 'accepted'], true),
+            'delivery_code' => in_array($this->status, ['accepted', 'ready', 'dispatched'], true) ? $this->order?->verification_code : null,
+            'rider' => $this->whenLoaded('assignments', function () {
+                $active = $this->assignments->first(fn ($assignment) => $assignment->isActive());
+
+                return $active === null ? null : [
+                    'name' => $active->rider?->f_name,
+                    'phone' => $active->rider?->full_phone ?? $active->rider?->phone,
+                ];
+            }),
             'placed_at' => $this->created_at,
         ];
     }

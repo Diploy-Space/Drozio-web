@@ -7,6 +7,12 @@
             <a class="nav-link {{ Request::is('admin/settings/quick-delivery/stores*') ? 'active' : '' }}" href="{{ route('admin.settings.quick-delivery.stores.index') }}">{{ translate('Quick Stores') }}</a>
         </li>
         <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/quick-delivery/riders*') ? 'active' : '' }}" href="{{ route('admin.settings.quick-delivery.riders.index') }}">{{ translate('Quick Riders') }}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/quick-delivery/dispatch-board*') ? 'active' : '' }}" href="{{ route('admin.settings.quick-delivery.dispatch-board.index') }}">{{ translate('Dispatch Board') }}</a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link {{ Request::is('admin/settings/quick-delivery/escalation-steps*') ? 'active' : '' }}" href="{{ route('admin.settings.quick-delivery.escalation-steps.index') }}">{{ translate('Escalation Steps') }}</a>
         </li>
         <li class="nav-item">

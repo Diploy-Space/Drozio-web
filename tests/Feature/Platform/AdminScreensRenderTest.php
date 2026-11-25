@@ -53,6 +53,8 @@ class AdminScreensRenderTest extends TestCase
             'escalation steps' => ['admin.settings.quick-delivery.escalation-steps.index'],
             'escalation providers' => ['admin.settings.quick-delivery.escalation-providers.index'],
             'escalation history' => ['admin.settings.quick-delivery.escalation-history.index'],
+            'quick riders' => ['admin.settings.quick-delivery.riders.index'],
+            'dispatch board' => ['admin.settings.quick-delivery.dispatch-board.index'],
         ];
     }
 

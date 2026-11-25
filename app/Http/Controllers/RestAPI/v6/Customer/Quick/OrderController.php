@@ -11,19 +11,25 @@ use App\Models\QuickOrderMeta;
 use App\Services\New\QuickDelivery\QuickCartService;
 use App\Services\New\QuickDelivery\QuickOrderMetaService;
 use App\Services\New\QuickDelivery\QuickOrderPlacementService;
+use App\Services\New\QuickDelivery\QuickServiceZoneService;
+use App\Services\New\QuickDelivery\QuickDistanceService;
+use App\Services\New\QuickDelivery\Rider\RiderLocationService;
 use App\Services\New\ShippingAddressService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class OrderController extends BaseApiController
 {
-    private const DETAIL_RELATIONS = ['order', 'quickStore.shop'];
+    private const DETAIL_RELATIONS = ['order', 'quickStore.shop', 'assignments.rider'];
 
     public function __construct(
         private readonly QuickOrderPlacementService $placementService,
         private readonly QuickOrderMetaService $orderMetaService,
         private readonly QuickCartService $quickCartService,
         private readonly ShippingAddressService $shippingAddressService,
+        private readonly RiderLocationService $riderLocationService,
+        private readonly QuickDistanceService $distanceService,
+        private readonly QuickServiceZoneService $zoneService,
     ) {}
 
     public function place(PlaceOrderRequest $request): JsonResponse
@@ -92,6 +98,50 @@ class OrderController extends BaseApiController
         return $this->responseFormatter(
             config: config('response.data_fetched'),
             content: ['data' => OrderEventResource::collection($this->orderMetaService->getTimeline($orderId))],
+        );
+    }
+
+    public function getLiveLocation(Request $request, int $orderId): JsonResponse
+    {
+        $meta = $this->orderMetaService->findForCustomer($orderId, $request->user('api')->id, ['order', 'quickStore.serviceZone', 'assignments.rider']);
+
+        if ($meta === null) {
+            return $this->responseFormatter(config: config('response.not_found_404'));
+        }
+
+        $active = $meta->assignments->first(fn ($assignment) => $assignment->isActive());
+        $location = $meta->status === 'dispatched' && $active !== null
+            ? $this->riderLocationService->findLatestForOrder($orderId, $active->rider_id)
+            : null;
+
+        if ($location === null) {
+            return $this->unprocessable('rider_location_unavailable', translate('Live tracking is available once your rider has picked up the order'));
+        }
+
+        $address = $meta->order?->shipping_address_data;
+        $minutes = null;
+
+        if ($this->distanceService->isValidCoordinate($address?->latitude ?? null, $address?->longitude ?? null)) {
+            $zone = $this->zoneService->resolveForStore($meta->quickStore->serviceZone);
+            $km = $this->distanceService->kilometres($location->latitude, $location->longitude, (float) $address->latitude, (float) $address->longitude);
+            $minutes = (int) ceil($km * $zone->minutes_per_km);
+        }
+
+        $age = max(0, (int) $location->recorded_at->diffInSeconds(now()));
+
+        return $this->responseFormatter(
+            config: config('response.data_fetched'),
+            content: ['data' => [
+                'order_id' => $orderId,
+                'rider' => ['name' => $active->rider?->f_name],
+                'latitude' => $location->latitude,
+                'longitude' => $location->longitude,
+                'heading' => $location->heading,
+                'recorded_at' => $location->recorded_at,
+                'age_seconds' => $age,
+                'is_stale' => $age > 60,
+                'estimated_minutes_to_you' => $minutes,
+            ]],
         );
     }
 

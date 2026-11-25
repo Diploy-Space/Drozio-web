@@ -5,7 +5,9 @@ namespace App\Providers;
 use App\Services\BusinessModule\BusinessModuleManager;
 use App\Services\Courier\HostCourierOwnerResolver;
 use App\Services\Courier\HostCourierShipmentAccessResolver;
+use App\Services\New\QuickDelivery\Rider\QuickChannelAuthorizer;
 use App\Services\ProductRecommendationService;
+use Illuminate\Support\Facades\Broadcast;
 use App\Traits\AddonHelper;
 use App\Traits\CacheManagerTrait;
 use App\Traits\FileManagerTrait;
@@ -102,6 +104,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerCommandSchedules();
+        $this->registerQuickBroadcastChannels();
         $this->registerWebHeaderComposer();
         $this->registerWebFooterComposer();
         $this->registerCartDetailsComposer();
@@ -259,6 +262,15 @@ class AppServiceProvider extends ServiceProvider
         );
     }
 
+    protected function registerQuickBroadcastChannels(): void
+    {
+        Broadcast::channel(
+            'quick.orders.{orderId}',
+            fn ($user, $orderId) => app(QuickChannelAuthorizer::class)->canListenToOrder($user, (int) $orderId),
+            ['guards' => ['api']],
+        );
+    }
+
     protected function registerCommandSchedules(): void
     {
         $this->app->booted(function () {
@@ -276,6 +288,16 @@ class AppServiceProvider extends ServiceProvider
 
             $schedule->command('drojio:prune-idempotency-keys')
                 ->daily()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:dispatch-riders')
+                ->everyTenSeconds()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:prune-rider-locations')
+                ->dailyAt('03:45')
                 ->withoutOverlapping()
                 ->runInBackground();
 
