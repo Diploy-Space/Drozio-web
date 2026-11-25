@@ -7,7 +7,6 @@ use App\Services\Courier\HostCourierOwnerResolver;
 use App\Services\Courier\HostCourierShipmentAccessResolver;
 use App\Services\New\QuickDelivery\Rider\QuickChannelAuthorizer;
 use App\Services\ProductRecommendationService;
-use Illuminate\Support\Facades\Broadcast;
 use App\Traits\AddonHelper;
 use App\Traits\CacheManagerTrait;
 use App\Traits\FileManagerTrait;
@@ -36,6 +35,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
@@ -288,6 +288,11 @@ class AppServiceProvider extends ServiceProvider
 
             $schedule->command('drojio:prune-idempotency-keys')
                 ->daily()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('creator:process-commissions')
+                ->everyFiveMinutes()
                 ->withoutOverlapping()
                 ->runInBackground();
 

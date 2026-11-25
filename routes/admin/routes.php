@@ -1,13 +1,17 @@
 <?php
 
+use App\Enums\BusinessModule;
 use App\Http\Controllers\Admin\AdvancedSearchController;
 use App\Http\Controllers\Admin\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\Auth\LoginController;
-use App\Enums\BusinessModule;
 use App\Http\Controllers\Admin\BusinessModuleController;
 use App\Http\Controllers\Admin\BusinessSettings\WebsiteSetupController;
 use App\Http\Controllers\Admin\CategoryShippingCostController;
 use App\Http\Controllers\Admin\ChattingController;
+use App\Http\Controllers\Admin\Creator\CreatorController;
+use App\Http\Controllers\Admin\Creator\CreatorSettingsController;
+use App\Http\Controllers\Admin\Creator\PayoutController;
+use App\Http\Controllers\Admin\Creator\ReelModerationController;
 use App\Http\Controllers\Admin\Customer\CustomerController;
 use App\Http\Controllers\Admin\Customer\CustomerLoyaltyController;
 use App\Http\Controllers\Admin\Customer\CustomerWalletController;
@@ -30,6 +34,10 @@ use App\Http\Controllers\Admin\Order\OrderEditController;
 use App\Http\Controllers\Admin\Order\RefundController;
 use App\Http\Controllers\Admin\Payment\OfflinePaymentMethodController;
 use App\Http\Controllers\Admin\People\WithdrawalMethodController;
+use App\Http\Controllers\Admin\Platform\AuditLogController;
+use App\Http\Controllers\Admin\Platform\FeatureFlagController;
+use App\Http\Controllers\Admin\Platform\QueueMonitorController;
+use App\Http\Controllers\Admin\Platform\WebhookEventController;
 use App\Http\Controllers\Admin\POS\CartController;
 use App\Http\Controllers\Admin\POS\POSController;
 use App\Http\Controllers\Admin\POS\POSOrderController;
@@ -50,6 +58,14 @@ use App\Http\Controllers\Admin\Promotion\DealOfTheDayController;
 use App\Http\Controllers\Admin\Promotion\FeaturedDealController;
 use App\Http\Controllers\Admin\Promotion\FlashDealController;
 use App\Http\Controllers\Admin\Promotion\MostDemandedController;
+use App\Http\Controllers\Admin\QuickDelivery\DispatchBoardController;
+use App\Http\Controllers\Admin\QuickDelivery\EscalationHistoryController;
+use App\Http\Controllers\Admin\QuickDelivery\EscalationProviderController;
+use App\Http\Controllers\Admin\QuickDelivery\EscalationStepController;
+use App\Http\Controllers\Admin\QuickDelivery\QuickInventoryController;
+use App\Http\Controllers\Admin\QuickDelivery\QuickRiderController;
+use App\Http\Controllers\Admin\QuickDelivery\QuickStoreController;
+use App\Http\Controllers\Admin\QuickDelivery\ServiceZoneController;
 use App\Http\Controllers\Admin\Report\AdminEarningController;
 use App\Http\Controllers\Admin\Report\AdminTaxController;
 use App\Http\Controllers\Admin\Report\ExpenseTransactionController;
@@ -106,6 +122,7 @@ use App\Http\Controllers\Admin\ThirdParty\SocialMediaChatController;
 use App\Http\Controllers\Admin\TransactionReportController;
 use App\Http\Controllers\Admin\V2SidebarPinController;
 use App\Http\Controllers\Admin\Vendor\VendorController;
+use App\Http\Controllers\Admin\Vendor\VendorKycController;
 use App\Http\Controllers\Admin\Vendor\VerificationController;
 use App\Http\Controllers\FirebaseController;
 use App\Http\Controllers\SharedController;
@@ -459,7 +476,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
         });
 
         Route::group(['prefix' => 'kyc', 'as' => 'kyc.'], function () {
-            Route::controller(\App\Http\Controllers\Admin\Vendor\VendorKycController::class)->group(function () {
+            Route::controller(VendorKycController::class)->group(function () {
                 Route::get('list', 'index')->name('list');
                 Route::get('view/{id}', 'show')->name('view');
                 Route::post('review/{id}', 'review')->name('review');
@@ -1024,19 +1041,19 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
     });
 
     Route::group(['prefix' => 'settings/platform', 'as' => 'settings.platform.', 'middleware' => ['module:settings.system']], function () {
-        Route::controller(\App\Http\Controllers\Admin\Platform\FeatureFlagController::class)->prefix('feature-flags')->as('feature-flags.')->group(function () {
+        Route::controller(FeatureFlagController::class)->prefix('feature-flags')->as('feature-flags.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('{id}/status', 'updateStatus')->whereNumber('id')->name('status');
         });
 
-        Route::get('audit-logs', [\App\Http\Controllers\Admin\Platform\AuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
-        Route::controller(\App\Http\Controllers\Admin\Platform\WebhookEventController::class)->prefix('webhook-events')->as('webhook-events.')->group(function () {
+        Route::controller(WebhookEventController::class)->prefix('webhook-events')->as('webhook-events.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('{id}', 'show')->whereNumber('id')->name('show');
         });
 
-        Route::controller(\App\Http\Controllers\Admin\Platform\QueueMonitorController::class)->prefix('queue-monitor')->as('queue-monitor.')->group(function () {
+        Route::controller(QueueMonitorController::class)->prefix('queue-monitor')->as('queue-monitor.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('retry', 'retry')->name('retry');
             Route::post('retry-all', 'retryAll')->name('retry-all');
@@ -1045,46 +1062,75 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
     });
 
     Route::group(['prefix' => 'settings/quick-delivery', 'as' => 'settings.quick-delivery.', 'middleware' => ['module:settings.system']], function () {
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\ServiceZoneController::class)->prefix('zones')->as('zones.')->group(function () {
+        Route::controller(ServiceZoneController::class)->prefix('zones')->as('zones.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('save/{id?}', 'save')->whereNumber('id')->name('save');
             Route::delete('{id}', 'delete')->whereNumber('id')->name('delete');
         });
 
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickStoreController::class)->prefix('stores')->as('stores.')->group(function () {
+        Route::controller(QuickStoreController::class)->prefix('stores')->as('stores.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::get('form/{id?}', 'form')->whereNumber('id')->name('form');
             Route::post('save/{id?}', 'save')->whereNumber('id')->name('save');
             Route::post('{id}/status', 'updateStatus')->whereNumber('id')->name('status');
         });
 
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\EscalationStepController::class)->prefix('escalation-steps')->as('escalation-steps.')->group(function () {
+        Route::controller(EscalationStepController::class)->prefix('escalation-steps')->as('escalation-steps.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('save/{id?}', 'save')->whereNumber('id')->name('save');
             Route::delete('{id}', 'delete')->whereNumber('id')->name('delete');
         });
 
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\EscalationProviderController::class)->prefix('escalation-providers')->as('escalation-providers.')->group(function () {
+        Route::controller(EscalationProviderController::class)->prefix('escalation-providers')->as('escalation-providers.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('{provider}', 'save')->name('save');
         });
 
-        Route::get('escalation-history', [\App\Http\Controllers\Admin\QuickDelivery\EscalationHistoryController::class, 'index'])->name('escalation-history.index');
+        Route::get('escalation-history', [EscalationHistoryController::class, 'index'])->name('escalation-history.index');
 
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickRiderController::class)->prefix('riders')->as('riders.')->group(function () {
+        Route::controller(QuickRiderController::class)->prefix('riders')->as('riders.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('{id}', 'save')->whereNumber('id')->name('save');
         });
 
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\DispatchBoardController::class)->prefix('dispatch-board')->as('dispatch-board.')->group(function () {
+        Route::controller(DispatchBoardController::class)->prefix('dispatch-board')->as('dispatch-board.')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('{id}/release', 'release')->whereNumber('id')->name('release');
         });
 
-        Route::controller(\App\Http\Controllers\Admin\QuickDelivery\QuickInventoryController::class)->prefix('stores/{storeId}/inventory')->as('inventory.')->whereNumber('storeId')->group(function () {
+        Route::controller(QuickInventoryController::class)->prefix('stores/{storeId}/inventory')->as('inventory.')->whereNumber('storeId')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/', 'save')->name('save');
             Route::delete('{id}', 'delete')->whereNumber('id')->name('delete');
+        });
+    });
+
+    Route::group(['prefix' => 'settings/creator', 'as' => 'settings.creator.', 'middleware' => ['module:settings.system']], function () {
+        Route::controller(CreatorController::class)->prefix('creators')->as('creators.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('{id}/review', 'review')->whereNumber('id')->name('review');
+        });
+
+        Route::controller(ReelModerationController::class)->prefix('reels')->as('reels.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{id}/preview/{asset}', 'preview')->whereNumber('id')->name('preview');
+            Route::post('{id}/approve', 'approve')->whereNumber('id')->name('approve');
+            Route::post('{id}/reject', 'reject')->whereNumber('id')->name('reject');
+            Route::post('{id}/remove', 'remove')->whereNumber('id')->name('remove');
+        });
+
+        Route::controller(PayoutController::class)->prefix('payouts')->as('payouts.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('{id}/approve', 'approve')->whereNumber('id')->name('approve');
+            Route::post('{id}/reject', 'reject')->whereNumber('id')->name('reject');
+            Route::post('{id}/paid', 'markPaid')->whereNumber('id')->name('paid');
+        });
+
+        Route::controller(CreatorSettingsController::class)->prefix('settings')->as('settings.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'save')->name('save');
+            Route::post('campaigns/{id?}', 'saveCampaign')->whereNumber('id')->name('campaigns.save');
+            Route::delete('campaigns/{id}', 'deleteCampaign')->whereNumber('id')->name('campaigns.delete');
         });
     });
 
@@ -1351,4 +1397,3 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
         });
     });
 });
-

@@ -20,6 +20,7 @@ class ApiDocsGenerator
         'AI Image and Catalogue Jobs' => ['api/v6/drojio/vendor/ai'],
         'Rewards' => ['api/v6/rewards'],
         'Order Events' => ['api/v6/orders/{orderId}/events'],
+        'Creator Commerce' => ['api/v6/creator', 'api/v6/drojio/vendor/products'],
     ];
 
     private const AUTH = [
@@ -275,12 +276,16 @@ class ApiDocsGenerator
         ];
 
         if ($endpoint['method'] === 'GET') {
-            $request['url']['query'] = collect($endpoint['fields'])->map(fn (array $field) => ['key' => $field['name'], 'value' => (string) $this->exampleFor($field), 'disabled' => ! $field['required']])->all();
+            $request['url']['query'] = collect($endpoint['fields'])->map(fn (array $field) => $field['type'] === 'array'
+                ? ['key' => $field['name'].'[]', 'value' => '1', 'disabled' => ! $field['required']]
+                : ['key' => $field['name'], 'value' => (string) $this->exampleFor($field), 'disabled' => ! $field['required']])->all();
         } elseif ($endpoint['fields'] !== []) {
             $request['body'] = $endpoint['multipart']
                 ? ['mode' => 'formdata', 'formdata' => collect($endpoint['fields'])->map(fn (array $field) => $field['type'] === 'file'
                     ? ['key' => $field['name'], 'type' => 'file', 'disabled' => ! $field['required']]
-                    : ['key' => $field['name'], 'value' => (string) $this->exampleFor($field), 'type' => 'text', 'disabled' => ! $field['required']])->all()]
+                    : ($field['type'] === 'array'
+                        ? ['key' => $field['name'].'[]', 'value' => '1', 'type' => 'text', 'disabled' => ! $field['required']]
+                        : ['key' => $field['name'], 'value' => (string) $this->exampleFor($field), 'type' => 'text', 'disabled' => ! $field['required']]))->all()]
                 : ['mode' => 'raw', 'raw' => json_encode(collect($endpoint['fields'])->mapWithKeys(fn (array $field) => [$field['name'] => $this->exampleFor($field)])->all(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), 'options' => ['raw' => ['language' => 'json']]];
         }
 

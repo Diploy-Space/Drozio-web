@@ -218,6 +218,10 @@
                 <span class="v2-nav-btn"><span class="v2-nav-label">{{ translate('Quick Delivery') }}</span></span>
                 <div class="v2-nav-right"><button class="v2-pin-btn" type="button" data-pin="quick-delivery" aria-label="Pin"></button></div>
             </a>
+            <a class="v2-nav-item {{ Request::is('admin/settings/creator/*') ? 'v2-is-active' : '' }}" data-item="creator-commerce" href="{{ route('admin.settings.creator.creators.index') }}">
+                <span class="v2-nav-btn"><span class="v2-nav-label">{{ translate('Creator Commerce') }}</span></span>
+                <div class="v2-nav-right"><button class="v2-pin-btn" type="button" data-pin="creator-commerce" aria-label="Pin"></button></div>
+            </a>
         </div>
     </div>
 @endif

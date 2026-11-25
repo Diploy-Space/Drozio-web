@@ -406,3 +406,133 @@ Generated from the live route table and request classes by `php artisan drojio:a
 
 - Auth: Customer, vendor or rider token
 
+## Creator Commerce
+
+### `GET /api/v6/creator/commissions`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `GET /api/v6/creator/dashboard`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `POST /api/v6/creator/payout-requests`
+
+- Auth: Customer access token
+- Header: `Idempotency-Key` (required)
+- Feature flag: `creator_commerce`
+- Body (JSON):
+  - `amount` (required) - number, min:1, max:10000000
+  - `method` (required) - string, in:wallet,bank_transfer
+  - `details` (optional) - array, required_if:method,bank_transfer
+
+### `GET /api/v6/creator/payouts`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `GET /api/v6/creator/products/{productId}/affiliate-settings`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `GET /api/v6/creator/profile`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `POST /api/v6/creator/profile`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+- Body (JSON):
+  - `handle` (required) - string, min:3, max:30, regex:/^[a-z0-9_]+$/
+  - `display_name` (required) - string, min:2, max:80
+  - `bio` (optional) - string, max:300
+
+### `PUT /api/v6/creator/profile`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+- Body (JSON):
+  - `display_name` (optional) - string, min:2, max:80
+  - `bio` (optional) - string, max:300
+
+### `GET /api/v6/creator/profile/{creatorId}`
+
+- Auth: None
+- Feature flag: `creator_commerce`
+
+### `DELETE /api/v6/creator/profile/{creatorId}/follow`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `POST /api/v6/creator/profile/{creatorId}/follow`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `GET /api/v6/creator/reels`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `POST /api/v6/creator/reels`
+
+- Auth: Customer access token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `creator_commerce`
+- Form fields (multipart):
+  - `video` (required) - file, mimetypes:video/mp4,video/quicktime,video/webm, max:51200
+  - `thumbnail` (optional) - file, mimes:jpg,jpeg,png,webp, max:5120
+  - `caption` (optional) - string, max:500
+  - `duration_seconds` (required) - integer, min:1, max:90
+  - `product_ids` (optional) - array, max:5
+
+### `GET /api/v6/creator/reels/feed`
+
+- Auth: None
+- Feature flag: `creator_commerce`
+
+### `DELETE /api/v6/creator/reels/{reelId}`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `POST /api/v6/creator/reels/{reelId}/events`
+
+- Auth: Customer, vendor or rider token
+- Feature flag: `creator_commerce`
+- Body (JSON):
+  - `type` (required) - string, in:view,like,unlike,share,comment,product_click
+  - `product_id` (optional) - integer, min:1, required_if:type,product_click
+  - `comment` (optional) - string, max:300, required_if:type,comment
+
+### `POST /api/v6/creator/reels/{reelId}/products`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+- Body (JSON):
+  - `product_id` (required) - integer, min:1
+
+### `DELETE /api/v6/creator/reels/{reelId}/products/{tagId}`
+
+- Auth: Customer access token
+- Feature flag: `creator_commerce`
+
+### `GET /api/v6/drojio/vendor/products/{productId}/affiliate-settings`
+
+- Auth: Vendor app token
+- Feature flag: `creator_commerce`
+
+### `PUT /api/v6/drojio/vendor/products/{productId}/affiliate-settings`
+
+- Auth: Vendor app token
+- Feature flag: `creator_commerce`
+- Body (JSON):
+  - `is_enabled` (required) - boolean
+  - `rate_percent` (required) - number, min:0, max:100
+

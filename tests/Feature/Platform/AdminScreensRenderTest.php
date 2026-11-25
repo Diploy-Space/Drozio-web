@@ -4,12 +4,12 @@ namespace Tests\Feature\Platform;
 
 use App\Models\Admin;
 use App\Utils\Helpers;
+use App\View\Composers\WebConfigComposer;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use PHPUnit\Framework\Attributes\DataProvider;
-use App\View\Composers\WebConfigComposer;
 use Tests\Feature\Api\Support\InteractsWithApiTestEnvironment;
 use Tests\TestCase;
 
@@ -58,6 +58,10 @@ class AdminScreensRenderTest extends TestCase
             'ai job settings' => ['admin.settings.third-party.ai-setting.ai-jobs.settings'],
             'ai image provider' => ['admin.settings.third-party.ai-setting.ai-jobs.provider'],
             'ai usage' => ['admin.settings.third-party.ai-setting.ai-jobs.usage'],
+            'creators' => ['admin.settings.creator.creators.index'],
+            'reels moderation' => ['admin.settings.creator.reels.index'],
+            'creator payouts' => ['admin.settings.creator.payouts.index'],
+            'creator settings' => ['admin.settings.creator.settings.index'],
         ];
     }
 
