@@ -9,7 +9,10 @@ class Kernel extends ConsoleKernel
 {
     protected $commands = [];
 
-    protected function schedule(Schedule $schedule): void {}
+    protected function schedule(Schedule $schedule): void
+    {
+        $schedule->command('drojio:prune-idempotency-keys')->daily();
+    }
 
     protected function commands(): void
     {

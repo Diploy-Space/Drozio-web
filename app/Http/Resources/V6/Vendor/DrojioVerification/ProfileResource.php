@@ -22,7 +22,7 @@ class ProfileResource extends JsonResource
             'gst_verification_status' => $this->gst_verification_status,
             'gst_verified_at' => $this->gst_verified_at,
             'gst_verification_ref' => $this->gst_verification_ref,
-            'pan_number' => $this->pan_number,
+            'pan_number' => $this->maskedPanNumber(),
             'pan_holder_name' => $this->pan_holder_name,
             'pan_dob' => $this->pan_dob,
             'pan_verification_status' => $this->pan_verification_status,
@@ -40,7 +40,7 @@ class ProfileResource extends JsonResource
                 'account_name' => $this->bank_account_name,
                 'bank_name' => $this->bank_name,
                 'branch' => $this->bank_branch,
-                'account_no' => $this->bank_account_no,
+                'account_no' => $this->maskedBankAccountNo(),
                 'ifsc' => $this->bank_ifsc,
                 'verification_status' => $this->bank_verification_status,
                 'verified_at' => $this->bank_verified_at,
@@ -61,7 +61,9 @@ class ProfileResource extends JsonResource
                     'verification_reference' => $d->verification_reference,
                     'verified_at' => $d->verified_at,
                     'review_note' => $d->review_note,
-                    'file_url' => $d->file_full_url,
+                    'file_url' => $d->isPrivate()
+                        ? url('/api/v6/drojio/vendor/verification/documents/'.$d->id.'/file')
+                        : $d->file_full_url,
                     'original_name' => $d->original_name,
                     'uploaded_at' => $d->updated_at,
                 ])->values();

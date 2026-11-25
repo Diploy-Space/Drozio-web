@@ -9,6 +9,7 @@ use App\Http\Resources\V6\Vendor\DrojioVerification\ProfileResource;
 use App\Services\New\VendorKycService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class DrojioVerificationController extends BaseApiController
 {
@@ -70,6 +71,19 @@ class DrojioVerificationController extends BaseApiController
                 'original_name' => $doc->original_name,
             ]]
         );
+    }
+
+    public function downloadDocument(Request $request, int $id): Response|JsonResponse
+    {
+        $profile = $this->vendorKycService->getOrCreateForSeller($this->seller($request));
+        $document = $this->vendorKycService->findDocument($profile, $id);
+        $file = $document === null ? null : $this->vendorKycService->openDocument($document);
+
+        if ($file === null) {
+            return $this->responseFormatter(config: config('response.not_found_404'));
+        }
+
+        return $file;
     }
 
     public function getStatus(Request $request): JsonResponse
@@ -151,7 +165,6 @@ class DrojioVerificationController extends BaseApiController
             );
         }
 
-        // Optionally update profile fields provided for verification
         $updatable = array_filter($request->only([
             'pan_number','pan_holder_name','pan_dob','gst_number','bank_account_name','bank_name','bank_account_no','bank_ifsc','verification_mode','registration_type'
         ]), fn($v) => $v !== null);

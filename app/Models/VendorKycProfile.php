@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class VendorKycProfile extends Model
 {
@@ -40,7 +41,48 @@ class VendorKycProfile extends Model
         'pan_verification_meta' => 'array',
         'gst_verification_meta' => 'array',
         'bank_verification_meta' => 'array',
+        'pan_number' => 'encrypted',
+        'bank_account_no' => 'encrypted',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $profile): void {
+            if ($profile->isDirty('pan_number')) {
+                $profile->pan_number_index = $profile->pan_number === null || $profile->pan_number === ''
+                    ? null
+                    : self::panIndex($profile->pan_number);
+            }
+        });
+    }
+
+    public static function panIndex(string $panNumber): string
+    {
+        return hash_hmac('sha256', strtoupper(trim($panNumber)), (string) config('app.key'));
+    }
+
+    public function maskedPanNumber(): ?string
+    {
+        return $this->mask($this->pan_number, 2, 2);
+    }
+
+    public function maskedBankAccountNo(): ?string
+    {
+        return $this->mask($this->bank_account_no, 0, 4);
+    }
+
+    private function mask(?string $value, int $keepStart, int $keepEnd): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        if (strlen($value) <= $keepStart + $keepEnd) {
+            return str_repeat('*', strlen($value));
+        }
+
+        return Str::mask($value, '*', $keepStart, strlen($value) - $keepStart - $keepEnd);
+    }
 
     public function seller(): BelongsTo
     {

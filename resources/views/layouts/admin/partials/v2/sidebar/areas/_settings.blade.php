@@ -210,6 +210,10 @@
                 <span class="v2-nav-btn"><span class="v2-nav-label">{{ translate('Gallery') }}</span></span>
                 <div class="v2-nav-right"><button class="v2-pin-btn" type="button" data-pin="file-gallery" aria-label="Pin"></button></div>
             </a>
+            <a class="v2-nav-item {{ Request::is('admin/settings/platform/*') ? 'v2-is-active' : '' }}" data-item="platform-monitoring" href="{{ route('admin.settings.platform.feature-flags.index') }}">
+                <span class="v2-nav-btn"><span class="v2-nav-label">{{ translate('Platform Controls') }}</span></span>
+                <div class="v2-nav-right"><button class="v2-pin-btn" type="button" data-pin="platform-monitoring" aria-label="Pin"></button></div>
+            </a>
         </div>
     </div>
 @endif

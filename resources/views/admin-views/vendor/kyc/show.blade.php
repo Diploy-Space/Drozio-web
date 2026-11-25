@@ -64,7 +64,9 @@
                                     @if($doc->verification_provider)<div><small class="text-muted">{{ $doc->verification_provider }}</small></div>@endif
                                 </td>
                                 <td>
-                                    @if($doc->file_full_url)
+                                    @if($doc->isPrivate())
+                                        <a href="{{ route('admin.people.vendors.kyc.document', $doc->id) }}" target="_blank">{{ $doc->original_name ?? translate('View') }}</a>
+                                    @elseif($doc->file_full_url)
                                         <a href="{{ is_array($doc->file_full_url)?($doc->file_full_url['path']??'#'):$doc->file_full_url }}" target="_blank">{{ $doc->original_name ?? translate('View') }}</a>
                                     @else - @endif
                                 </td>

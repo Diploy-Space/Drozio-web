@@ -114,6 +114,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'v6_delivery_man_auth' => DeliveryManApiAuthMiddleware::class,
             'seller_api_auth' => SellerApiAuthMiddleware::class,
             'v6_seller_auth' => VendorApiAuthMiddleware::class,
+            'idempotent' => \App\Http\Middleware\Platform\IdempotencyMiddleware::class,
+            'feature' => \App\Http\Middleware\Platform\FeatureEnabledMiddleware::class,
             'erp_token' => ErpTokenAuthMiddleware::class,
             'guestCheck' => GuestMiddleware::class,
             'apiGuestCheck' => APIGuestMiddleware::class,

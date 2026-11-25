@@ -463,6 +463,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
                 Route::get('list', 'index')->name('list');
                 Route::get('view/{id}', 'show')->name('view');
                 Route::post('review/{id}', 'review')->name('review');
+                Route::get('document/{id}', 'document')->name('document');
             });
         });
         Route::group(['prefix' => 'withdraw-method', 'as' => 'withdraw-method.'], function () {
@@ -1019,6 +1020,27 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
                 Route::post('sandbox-kyc', 'update');
             });
 
+        });
+    });
+
+    Route::group(['prefix' => 'settings/platform', 'as' => 'settings.platform.', 'middleware' => ['module:settings.system']], function () {
+        Route::controller(\App\Http\Controllers\Admin\Platform\FeatureFlagController::class)->prefix('feature-flags')->as('feature-flags.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('{id}/status', 'updateStatus')->whereNumber('id')->name('status');
+        });
+
+        Route::get('audit-logs', [\App\Http\Controllers\Admin\Platform\AuditLogController::class, 'index'])->name('audit-logs.index');
+
+        Route::controller(\App\Http\Controllers\Admin\Platform\WebhookEventController::class)->prefix('webhook-events')->as('webhook-events.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('{id}', 'show')->whereNumber('id')->name('show');
+        });
+
+        Route::controller(\App\Http\Controllers\Admin\Platform\QueueMonitorController::class)->prefix('queue-monitor')->as('queue-monitor.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('retry', 'retry')->name('retry');
+            Route::post('retry-all', 'retryAll')->name('retry-all');
+            Route::post('delete', 'delete')->name('delete');
         });
     });
 
