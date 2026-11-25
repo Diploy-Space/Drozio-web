@@ -274,7 +274,22 @@ class AppServiceProvider extends ServiceProvider
                 ->withoutOverlapping()
                 ->runInBackground();
 
-            $schedule->command('queue:work --queue=high,default,low --stop-when-empty --tries=3 --max-time=55')
+            $schedule->command('drojio:prune-idempotency-keys')
+                ->daily()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:release-expired-reservations')
+                ->everyMinute()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:process-escalations')
+                ->everyTenSeconds()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('queue:work --queue=high,quick_escalation,default,low --stop-when-empty --tries=3 --max-time=55')
                 ->everyMinute()
                 ->withoutOverlapping()
                 ->runInBackground();

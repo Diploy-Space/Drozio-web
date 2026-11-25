@@ -77,7 +77,7 @@ services:
       - app_code:/var/www/html
       - vendor:/var/www/html/vendor
       - ./docker/php.ini:/usr/local/etc/php/conf.d/zz-drozio.ini:ro
-    command: php -d memory_limit=512M artisan queue:work database --queue=exports,high,default,auctions,auction_notifications --tries=3 --timeout=900 --sleep=3
+    command: php -d memory_limit=512M artisan queue:work database --queue=exports,high,quick_escalation,default,auctions,auction_notifications --tries=3 --timeout=900 --sleep=3
     depends_on:
       app:
         condition: service_started

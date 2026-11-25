@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin\QuickDelivery;
 
-use App\Http\Controllers\BaseController;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\QuickInventory\SaveRequest;
 use App\Services\New\Platform\AuditLogService;
 use App\Services\New\QuickDelivery\QuickInventoryService;
@@ -12,7 +12,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
-class QuickInventoryController extends BaseController
+class QuickInventoryController extends Controller
 {
     public function __construct(
         private readonly QuickInventoryService $inventoryService,
