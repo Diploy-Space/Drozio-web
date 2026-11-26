@@ -9,7 +9,7 @@ use Modules\Courier\app\Events\ShipmentStatusUpdated;
 use Modules\Wholesale\app\Console\ExpireWarehousePickups;
 use Modules\Wholesale\app\Listeners\CourierStatusListener;
 
-class WholesaleServiceProvider extends ServiceProvider
+class FulfilmentServiceProvider extends ServiceProvider
 {
     protected string $moduleName = 'Wholesale';
 
