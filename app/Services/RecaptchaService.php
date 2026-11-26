@@ -33,7 +33,7 @@ class RecaptchaService
         return $action === null || ! isset($data['action']) || $data['action'] === $action;
     }
 
-    public static function verificationStatus(object|array $request, string $session, ?string $action = 'default', ?bool $firebase = false): array
+    public static function verificationStatus(object|array $request, string $session, ?string $action = 'default', ?bool $firebase = false, bool $allowMissingValue = false): array
     {
         $firebaseOTPVerification = getWebConfig(name: 'firebase_otp_verification') ?? [];
         if ($firebase && $firebaseOTPVerification && $firebaseOTPVerification['status']) {
@@ -52,13 +52,25 @@ class RecaptchaService
 
                 return self::failed(message: translate('ReCAPTCHA verification failed'), fallback: true);
             }
-        } elseif (strtolower(session($session)) != strtolower($request['default_captcha_value'])) {
+        } elseif (! self::matchesImageCaptcha(expected: session($session), submitted: $request['default_captcha_value'], allowMissingValue: $allowMissingValue)) {
             return self::failed(message: translate('ReCAPTCHA failed'));
         }
 
         session()->forget($session);
 
         return self::verified();
+    }
+
+    private static function matchesImageCaptcha(mixed $expected, mixed $submitted, bool $allowMissingValue): bool
+    {
+        $expected = is_string($expected) ? strtolower($expected) : '';
+        $submitted = is_string($submitted) ? strtolower($submitted) : '';
+
+        if ($submitted === '' && ! $allowMissingValue) {
+            return false;
+        }
+
+        return $expected === $submitted;
     }
 
     private static function verified(): array

@@ -2209,6 +2209,7 @@ return [
     'This currency is currently set as the system default currency.' => 'This currency is currently set as the system default currency.',
     'Are you sure you want to delete this currency' => 'Are you sure you want to delete this currency',
     'No addon found' => 'No addon found',
+    'Set up data for these sections for :theme' => 'Set up data for these sections for :theme',
     'Title may not be greater than 51 characters' => 'Title may not be greater than 51 characters',
     'Sub title may not be greater than 161 characters' => 'Sub title may not be greater than 161 characters',
     'Image type must be' => 'Image type must be',

@@ -118,6 +118,7 @@ class PasswordResetController extends Controller
             session: self::RECAPTCHA_SESSION_KEY,
             action: self::RECAPTCHA_ACTION,
             firebase: true,
+            allowMissingValue: true,
         );
 
         if ($recaptcha && ! $recaptcha['status']) {

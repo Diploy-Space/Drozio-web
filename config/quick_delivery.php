@@ -7,7 +7,7 @@ return [
     'default_target_minutes' => (int) env('QUICK_DEFAULT_TARGET_MINUTES', 30),
     'default_minutes_per_km' => (int) env('QUICK_DEFAULT_MINUTES_PER_KM', 4),
     'default_rider_buffer_minutes' => (int) env('QUICK_DEFAULT_RIDER_BUFFER_MINUTES', 5),
-    'default_calling_code' => env('QUICK_DEFAULT_CALLING_CODE', ''),
+    'default_calling_code' => env('QUICK_DEFAULT_CALLING_CODE', '91'),
     'vendor_accept_seconds' => (int) env('QUICK_VENDOR_ACCEPT_SECONDS', 180),
     'rider_offer_ttl_seconds' => (int) env('QUICK_RIDER_OFFER_TTL_SECONDS', 45),
     'rider_max_offers_per_order' => (int) env('QUICK_RIDER_MAX_OFFERS', 5),
@@ -19,8 +19,8 @@ return [
     'geocoding' => [
         'driver' => env('QUICK_GEOCODING_DRIVER', 'photon'),
         'endpoint' => env('QUICK_GEOCODING_ENDPOINT', 'https://photon.komoot.io/api/'),
-        'country_code' => env('QUICK_GEOCODING_COUNTRY_CODE', 'BD'),
-        'address_suffix' => env('QUICK_GEOCODING_ADDRESS_SUFFIX', 'Bangladesh'),
+        'country_code' => env('QUICK_GEOCODING_COUNTRY_CODE', 'IN'),
+        'address_suffix' => env('QUICK_GEOCODING_ADDRESS_SUFFIX', 'India'),
         'user_agent' => env('QUICK_GEOCODING_USER_AGENT', 'DROJIO-Quick/1.0'),
     ],
 ];

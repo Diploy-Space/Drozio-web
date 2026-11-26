@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -103,6 +104,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->useArrayCacheWhenFileCacheIsNotWritable();
         $this->registerCommandSchedules();
         $this->registerQuickBroadcastChannels();
         $this->registerWebHeaderComposer();
@@ -137,6 +139,9 @@ class AppServiceProvider extends ServiceProvider
             Config::set('get_payment_publish_status', $this->getPaymentPublishStatus());
             Config::set('get_theme_routes', $this->getThemeRoutesArray());
 
+            View::composer('*', WebConfigComposer::class);
+            Schema::defaultStringLength(191);
+
             try {
                 $hasBusinessSettings = Cache::remember('_schema_has_business_settings', 21600, fn () => Schema::hasTable('business_settings'));
                 $hasPublishingHouses = Cache::remember('_schema_has_publishing_houses', 21600, fn () => Schema::hasTable('publishing_houses'));
@@ -165,12 +170,10 @@ class AppServiceProvider extends ServiceProvider
                     }
                     Helpers::currency_load();
                     View::share('language', $language);
-                    View::composer('*', WebConfigComposer::class);
                     View::composer('admin-views.vendor.partials._module-count-list', BusinessModuleCountOrderComposer::class);
-                    Schema::defaultStringLength(191);
                 }
             } catch (Exception $exception) {
-
+                Log::error('Application bootstrap failed: '.$exception->getMessage(), ['exception' => $exception]);
             }
 
             try {
@@ -384,12 +387,16 @@ class AppServiceProvider extends ServiceProvider
                 }
             }
 
-            $logFile = storage_path('logs/laravel.log');
-            if (File::exists($logFile)) {
-                file_put_contents($logFile, '');
-            }
-
             Cache::put($key, now(), $minutes);
+        }
+    }
+
+    protected function useArrayCacheWhenFileCacheIsNotWritable(): void
+    {
+        $path = config('cache.stores.file.path') ?: storage_path('framework/cache/data');
+
+        if (config('cache.default') === 'file' && is_dir($path) && ! is_writable($path)) {
+            Config::set('cache.default', 'array');
         }
     }
 }
