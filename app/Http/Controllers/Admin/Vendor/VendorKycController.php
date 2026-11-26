@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin\Vendor;
 
 use App\Http\Controllers\BaseController;
-use App\Models\VendorKycProfile;
 use App\Services\New\VendorKycService;
 use Devrabiul\ToastMagic\Facades\ToastMagic;
 use Illuminate\Contracts\View\View;
@@ -12,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Symfony\Component\HttpFoundation\Response;
 
 class VendorKycController extends BaseController
 {
@@ -32,7 +32,8 @@ class VendorKycController extends BaseController
 
     public function show(Request $request, int $id): View
     {
-        $profile = VendorKycProfile::query()->with(['seller', 'shop', 'documents', 'reviews'])->findOrFail($id);
+        $profile = $this->vendorKycService->find($id, ['seller', 'shop', 'documents', 'reviews']);
+        abort_if($profile === null, 404);
         return view('admin-views.vendor.kyc.show', [
             'profile' => $profile,
             'requirements' => $this->vendorKycService->requirements($profile),
@@ -41,10 +42,11 @@ class VendorKycController extends BaseController
 
     public function review(Request $request, int $id): RedirectResponse
     {
-        $profile = VendorKycProfile::query()->findOrFail($id);
+        $profile = $this->vendorKycService->find($id);
+        abort_if($profile === null, 404);
         $action = (string) $request->input('action');
         $note = $request->input('note');
-        $result = $this->vendorKycService->review($profile, $action, $note ? (string) $note : null, (int) auth('admin')->id());
+        $result = $this->vendorKycService->review($profile, $action, $note ? (string) $note : null, (int) auth('admin')->id(), $request->ip());
 
         if ($result['ok'] ?? false) {
             ToastMagic::success($result['message']);
@@ -53,5 +55,15 @@ class VendorKycController extends BaseController
         }
 
         return back();
+    }
+
+    public function document(int $id): Response
+    {
+        $document = $this->vendorKycService->findDocumentById($id);
+        $file = $document === null ? null : $this->vendorKycService->openDocument($document);
+
+        abort_if($file === null, 404);
+
+        return $file;
     }
 }

@@ -1,0 +1,11 @@
+{
+    "name": "Wholesale",
+    "alias": "wholesale",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Wholesale\\app\\Providers\\FulfilmentServiceProvider"
+    ],
+    "files": []
+}

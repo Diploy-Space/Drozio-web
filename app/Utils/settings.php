@@ -32,20 +32,25 @@ if (! function_exists('getWebConfig')) {
         }
 
         $config = null;
-        if (in_array($name, getWebConfigCacheKeys()) && Cache::has($name)) {
-            $config = Cache::get($name);
-        } else {
-            if ($businessSettings === null) {
-                try {
-                    $businessSettings = Cache::remember(CACHE_BUSINESS_SETTINGS_TABLE, CACHE_FOR_3_HOURS, function () {
-                        return BusinessSetting::all();
-                    });
-                } catch (PDOException) {
-                    $businessSettings = collect();
-                }
+
+        try {
+            if (in_array($name, getWebConfigCacheKeys()) && Cache::has($name)) {
+                $config = Cache::get($name);
+            } else {
+                $businessSettings ??= Cache::remember(CACHE_BUSINESS_SETTINGS_TABLE, CACHE_FOR_3_HOURS, function () {
+                    return BusinessSetting::all();
+                });
+                $data = $businessSettings?->firstWhere('type', $name);
+                $config = isset($data) ? setWebConfigCache($name, $data) : $config;
             }
-            $data = $businessSettings?->firstWhere('type', $name);
-            $config = isset($data) ? setWebConfigCache($name, $data) : $config;
+        } catch (Throwable) {
+            try {
+                $businessSettings ??= BusinessSetting::all();
+                $data = $businessSettings->firstWhere('type', $name);
+                $config = isset($data) ? setWebConfigCache($name, $data) : null;
+            } catch (Throwable) {
+                $config = null;
+            }
         }
 
         return $resolved[$name] = $config;

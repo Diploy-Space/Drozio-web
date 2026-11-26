@@ -13,6 +13,24 @@
                 {{ translate('Setup AI Usage Limit For Vendors') }}
             </a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/third-party/ai-setting/ai-jobs/settings') ?'active':'' }}"
+               href="{{ route('admin.settings.third-party.ai-setting.ai-jobs.settings') }}">
+                {{ translate('AI Job Settings') }}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/third-party/ai-setting/ai-jobs/provider') ?'active':'' }}"
+               href="{{ route('admin.settings.third-party.ai-setting.ai-jobs.provider') }}">
+                {{ translate('Image Provider') }}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/settings/third-party/ai-setting/ai-jobs/usage') ?'active':'' }}"
+               href="{{ route('admin.settings.third-party.ai-setting.ai-jobs.usage') }}">
+                {{ translate('AI Usage and Credits') }}
+            </a>
+        </li>
         @if (getCheckAddonPublishedStatus(moduleName: 'Auction'))
         <li class="nav-item">
             <a class="nav-link {{ Request::is('admin/settings/third-party/ai-setting/customers-usage-limits') ?'active':'' }}"

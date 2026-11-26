@@ -5,71 +5,44 @@ namespace App\Services\New\QuickDelivery;
 use App\Enums\BusinessModule;
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\Shop;
+use App\Models\QuickInventory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Schema;
 
-/** Reuses existing shops/products/categories; no Quick-specific tables. */
 class QuickProductService
 {
-    /** @param array<int,int> $shopIds @return array<int,int> */
     public function getAvailableProductIds(array $shopIds): array
     {
         if ($shopIds === []) {
             return [];
         }
 
-        // Only IDs verified by the serviceability service are accepted.
-        $shopIds = array_values(array_intersect(
-            array_map('intval', $shopIds),
-            (array) config('quick_delivery.enabled_shop_ids', []),
-        ));
-
-        if ($shopIds === [] || ! Schema::hasColumn('products', 'current_stock')) {
-            return [];
-        }
-
-        $max = (int) config('quick_delivery.max_product_ids', 10000);
-        $ids = [];
-
-        $shops = Shop::query()
-            ->whereIn('id', $shopIds)
-            ->where('author_type', 'vendor')
-            ->whereHas('seller', fn ($query) => $query->where('status', 'approved'))
-            ->get();
-
-        foreach ($shops as $shop) {
-            foreach ($shop->products()
-                ->active()
-                ->businessModule(BusinessModule::RETAIL)
-                ->where('products.current_stock', '>', 0)
-                ->limit(max(0, $max - count($ids)))
-                ->pluck('products.id') as $id) {
-                $ids[(int) $id] = (int) $id;
-            }
-
-            if (count($ids) >= $max) {
-                break;
-            }
-        }
-
-        return array_values($ids);
+        return QuickInventory::query()
+            ->where('is_active', true)
+            ->whereColumn('stock_quantity', '>', 'reserved_quantity')
+            ->whereHas('quickStore', fn (Builder $store) => $store->where('is_enabled', true)->whereIn('shop_id', array_map('intval', $shopIds)))
+            ->whereHas('product', fn (Builder $product) => $product->active()->businessModule(BusinessModule::RETAIL))
+            ->limit((int) config('quick_delivery.max_product_ids', 10000))
+            ->distinct()
+            ->pluck('product_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
     }
 
-    /** @param array<int,int> $productIds */
     public function getAvailableCategories(array $productIds): Collection
     {
         if ($productIds === []) {
             return new Collection();
         }
 
-        $products = Product::query()
+        $byCategory = Product::query()
             ->whereIn('id', $productIds)
             ->whereNotNull('category_id')
-            ->get();
+            ->get()
+            ->groupBy('category_id');
 
-        $byCategory = $products->groupBy('category_id');
         $categories = Category::query()->whereIn('id', $byCategory->keys()->all())->get();
+
         foreach ($categories as $category) {
             $category->setRelation('product', new Collection($byCategory->get($category->id, collect())->all()));
         }

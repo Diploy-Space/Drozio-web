@@ -67,5 +67,5 @@
 @endsection
 
 @push('script')
-    <script src="{{ asset('public/assets/front-end/js/categories.js') }}" defer></script>
+    <script src="{{ asset('assets/front-end/js/categories.js') }}" defer></script>
 @endpush

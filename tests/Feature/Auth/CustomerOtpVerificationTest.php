@@ -34,6 +34,10 @@ class CustomerOtpVerificationTest extends TestCase
 
     private const RESEND_SECONDS = 60;
 
+    private const CAPTCHA = 'abcd';
+
+    private const CAPTCHA_SESSION = ['default_recaptcha_id_customer_auth' => self::CAPTCHA];
+
     protected function setUp(): void
     {
         $this->skipWhenApiDatabaseUnavailable();
@@ -63,10 +67,11 @@ class CustomerOtpVerificationTest extends TestCase
         $customer = $this->customerWithPhone();
         app(PasswordResetService::class)->issueOtp(identity: self::PHONE, userType: UserType::CUSTOMER, token: self::SESSION_INFO);
 
-        $response = $this->post(route('customer.auth.verify-recover-password'), [
+        $response = $this->withSession(self::CAPTCHA_SESSION)->post(route('customer.auth.verify-recover-password'), [
             'identity' => base64_encode(self::PHONE),
             'token' => self::CODE,
             'g-recaptcha-response' => 'recaptcha-token',
+            'default_captcha_value' => self::CAPTCHA,
         ]);
 
         $response->assertOk();
@@ -95,10 +100,12 @@ class CustomerOtpVerificationTest extends TestCase
         app(PasswordResetService::class)->issueOtp(identity: self::PHONE, userType: UserType::CUSTOMER, token: self::SESSION_INFO);
 
         $this->from(route('customer.auth.recover-password'))
+            ->withSession(self::CAPTCHA_SESSION)
             ->post(route('customer.auth.verify-recover-password'), [
                 'identity' => base64_encode(self::PHONE),
                 'token' => self::CODE,
                 'g-recaptcha-response' => 'recaptcha-token',
+                'default_captcha_value' => self::CAPTCHA,
             ])
             ->assertRedirect(route('customer.auth.recover-password'));
 

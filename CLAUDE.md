@@ -52,7 +52,7 @@ infrastructure, not an optimisation.
 
 ```
 php -d memory_limit=1G artisan queue:work database \
-    --queue=exports,high,default,auctions,auction_notifications \
+    --queue=exports,high,quick_escalation,ai_jobs,default,auctions,auction_notifications \
     --tries=3 --timeout=900 --max-time=3600 --sleep=3
 ```
 

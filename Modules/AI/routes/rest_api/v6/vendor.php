@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\AI\app\Http\Controllers\RestAPI\v6\Shared\AuctionProductController;
+use Modules\AI\app\Http\Controllers\RestAPI\v6\Vendor\AiAssetController;
+use Modules\AI\app\Http\Controllers\RestAPI\v6\Vendor\AiCatalogueJobController;
+use Modules\AI\app\Http\Controllers\RestAPI\v6\Vendor\AiImageJobController;
+use Modules\AI\app\Http\Controllers\RestAPI\v6\Vendor\AiUsageController;
 use Modules\AI\app\Http\Controllers\RestAPI\v6\Vendor\RetailProductController;
 use Modules\AI\app\Http\Controllers\RestAPI\v6\Vendor\WholesaleProductController;
 
@@ -45,4 +49,28 @@ Route::middleware('v6_seller_auth')->group(function () {
         Route::get('generate-limit-check', 'generateLimitCheck')->name('generate-limit-check');
     });
 
+});
+
+Route::get('ai/assets/{assetId}/signed', [AiAssetController::class, 'signed'])
+    ->whereNumber('assetId')
+    ->middleware('signed')
+    ->name('ai.assets.signed');
+
+Route::middleware('v6_seller_auth')->prefix('drojio/vendor/ai')->group(function () {
+    Route::get('usage', [AiUsageController::class, 'getUsage']);
+    Route::get('assets/{assetId}', [AiAssetController::class, 'download'])->whereNumber('assetId');
+
+    Route::middleware('feature:ai_image_enhancement')->group(function () {
+        Route::post('image-jobs', [AiImageJobController::class, 'create'])->middleware(['throttle:20,1', 'idempotent']);
+        Route::get('jobs/{jobId}', [AiImageJobController::class, 'find'])->whereNumber('jobId');
+        Route::post('jobs/{jobId}/regenerate', [AiImageJobController::class, 'regenerate'])->whereNumber('jobId')->middleware('idempotent');
+        Route::post('jobs/{jobId}/approve', [AiImageJobController::class, 'approve'])->whereNumber('jobId')->middleware('idempotent');
+    });
+
+    Route::middleware('feature:ai_smart_catalogue')->prefix('catalogue-jobs')->group(function () {
+        Route::post('/', [AiCatalogueJobController::class, 'create'])->middleware(['throttle:20,1', 'idempotent']);
+        Route::get('{jobId}', [AiCatalogueJobController::class, 'find'])->whereNumber('jobId');
+        Route::patch('{jobId}', [AiCatalogueJobController::class, 'update'])->whereNumber('jobId');
+        Route::post('{jobId}/approve', [AiCatalogueJobController::class, 'approve'])->whereNumber('jobId')->middleware('idempotent');
+    });
 });

@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Services\BusinessModule\BusinessModuleManager;
 use App\Services\Courier\HostCourierOwnerResolver;
 use App\Services\Courier\HostCourierShipmentAccessResolver;
+use App\Services\New\QuickDelivery\Rider\QuickChannelAuthorizer;
 use App\Services\ProductRecommendationService;
 use App\Traits\AddonHelper;
 use App\Traits\CacheManagerTrait;
@@ -34,9 +35,11 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -101,7 +104,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->useArrayCacheWhenFileCacheIsNotWritable();
         $this->registerCommandSchedules();
+        $this->registerQuickBroadcastChannels();
         $this->registerWebHeaderComposer();
         $this->registerWebFooterComposer();
         $this->registerCartDetailsComposer();
@@ -134,6 +139,9 @@ class AppServiceProvider extends ServiceProvider
             Config::set('get_payment_publish_status', $this->getPaymentPublishStatus());
             Config::set('get_theme_routes', $this->getThemeRoutesArray());
 
+            View::composer('*', WebConfigComposer::class);
+            Schema::defaultStringLength(191);
+
             try {
                 $hasBusinessSettings = Cache::remember('_schema_has_business_settings', 21600, fn () => Schema::hasTable('business_settings'));
                 $hasPublishingHouses = Cache::remember('_schema_has_publishing_houses', 21600, fn () => Schema::hasTable('publishing_houses'));
@@ -162,12 +170,10 @@ class AppServiceProvider extends ServiceProvider
                     }
                     Helpers::currency_load();
                     View::share('language', $language);
-                    View::composer('*', WebConfigComposer::class);
                     View::composer('admin-views.vendor.partials._module-count-list', BusinessModuleCountOrderComposer::class);
-                    Schema::defaultStringLength(191);
                 }
             } catch (Exception $exception) {
-
+                Log::error('Application bootstrap failed: '.$exception->getMessage(), ['exception' => $exception]);
             }
 
             try {
@@ -259,6 +265,15 @@ class AppServiceProvider extends ServiceProvider
         );
     }
 
+    protected function registerQuickBroadcastChannels(): void
+    {
+        Broadcast::channel(
+            'quick.orders.{orderId}',
+            fn ($user, $orderId) => app(QuickChannelAuthorizer::class)->canListenToOrder($user, (int) $orderId),
+            ['guards' => ['api']],
+        );
+    }
+
     protected function registerCommandSchedules(): void
     {
         $this->app->booted(function () {
@@ -274,7 +289,37 @@ class AppServiceProvider extends ServiceProvider
                 ->withoutOverlapping()
                 ->runInBackground();
 
-            $schedule->command('queue:work --queue=high,default,low --stop-when-empty --tries=3 --max-time=55')
+            $schedule->command('drojio:prune-idempotency-keys')
+                ->daily()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('creator:process-commissions')
+                ->everyFiveMinutes()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:dispatch-riders')
+                ->everyTenSeconds()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:prune-rider-locations')
+                ->dailyAt('03:45')
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:release-expired-reservations')
+                ->everyMinute()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('quick:process-escalations')
+                ->everyTenSeconds()
+                ->withoutOverlapping()
+                ->runInBackground();
+
+            $schedule->command('queue:work --queue=high,quick_escalation,ai_jobs,default,low --stop-when-empty --tries=3 --max-time=55')
                 ->everyMinute()
                 ->withoutOverlapping()
                 ->runInBackground();
@@ -342,12 +387,16 @@ class AppServiceProvider extends ServiceProvider
                 }
             }
 
-            $logFile = storage_path('logs/laravel.log');
-            if (File::exists($logFile)) {
-                file_put_contents($logFile, '');
-            }
-
             Cache::put($key, now(), $minutes);
+        }
+    }
+
+    protected function useArrayCacheWhenFileCacheIsNotWritable(): void
+    {
+        $path = config('cache.stores.file.path') ?: storage_path('framework/cache/data');
+
+        if (config('cache.default') === 'file' && is_dir($path) && ! is_writable($path)) {
+            Config::set('cache.default', 'array');
         }
     }
 }

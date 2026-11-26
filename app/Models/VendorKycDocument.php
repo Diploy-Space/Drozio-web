@@ -10,6 +10,8 @@ class VendorKycDocument extends Model
 {
     use StorageTrait;
 
+    public const PRIVATE_DISK = 'local';
+
     public const STATUS_PENDING = 'pending';
     public const STATUS_APPROVED = 'approved';
     public const STATUS_REJECTED = 'rejected';
@@ -33,8 +35,17 @@ class VendorKycDocument extends Model
         return $this->belongsTo(VendorKycProfile::class, 'vendor_kyc_profile_id');
     }
 
+    public function isPrivate(): bool
+    {
+        return $this->storage === self::PRIVATE_DISK;
+    }
+
     public function getFileFullUrlAttribute(): string|null|array
     {
+        if ($this->isPrivate()) {
+            return null;
+        }
+
         return $this->storageLink('vendor/kyc/documents', $this->file_path, $this->storage ?? 'public');
     }
 }

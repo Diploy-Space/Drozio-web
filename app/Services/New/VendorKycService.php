@@ -8,11 +8,14 @@ use App\Models\VendorKycDocument;
 use App\Models\VendorKycProfile;
 use App\Models\VendorKycReview;
 use App\Services\BaseService;
+use App\Services\New\Platform\AuditLogService;
 use App\Services\New\Sandbox\SandboxKycVerificationService;
 use App\Traits\FileManagerTrait;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class VendorKycService extends BaseService
 {
@@ -29,7 +32,9 @@ class VendorKycService extends BaseService
     public const DOC_BANK = 'bank_proof';
     public const DOC_BUSINESS = 'business_registration';
 
-    public function __construct(VendorKycProfile $profile)
+    public const DOCUMENT_TYPES = [self::DOC_PAN, self::DOC_GST, self::DOC_ADDRESS, self::DOC_BANK, self::DOC_BUSINESS];
+
+    public function __construct(VendorKycProfile $profile, private readonly AuditLogService $auditLogService)
     {
         parent::__construct($profile);
     }
@@ -37,6 +42,11 @@ class VendorKycService extends BaseService
     protected function sandbox(): SandboxKycVerificationService
     {
         return app(SandboxKycVerificationService::class);
+    }
+
+    public function find(mixed $id, array $relations = []): ?VendorKycProfile
+    {
+        return VendorKycProfile::query()->with($relations)->find($id);
     }
 
     public function getOrCreateForSeller(Seller $seller): VendorKycProfile
@@ -83,6 +93,12 @@ class VendorKycService extends BaseService
         if (($fields['registration_type'] ?? $profile->registration_type) === VendorKycProfile::REG_NON_GST) {
             $fields['gst_number'] = $fields['gst_number'] ?? null;
             $fields['gst_verification_status'] = null;
+        }
+
+        foreach (['pan_number', 'bank_account_no'] as $sensitiveField) {
+            if (isset($fields[$sensitiveField]) && str_contains((string) $fields[$sensitiveField], '*')) {
+                unset($fields[$sensitiveField]);
+            }
         }
 
         $profile->fill($fields);
@@ -144,39 +160,116 @@ class VendorKycService extends BaseService
                 ->where('document_type', $documentType)
                 ->first();
 
-            $storedName = $this->upload(dir: self::DOC_DIR, format: $file->getClientOriginalExtension() ?: 'bin', image: $file);
+            $storedName = $this->storePrivateDocument($profile, $file);
 
-            if ($existing) {
-                $this->deleteFile(dir: self::DOC_DIR . $existing->storage . '/', file: $existing->file_path);
-                $existing->update([
-                    'file_path' => $storedName,
-                    'storage' => config('filesystems.disks.default') ?? 'public',
-                    'original_name' => $file->getClientOriginalName(),
-                    'mime_type' => $file->getClientMimeType(),
-                    'file_size' => $file->getSize(),
-                    'status' => VendorKycDocument::STATUS_PENDING,
-                    'review_note' => null,
-                    'verification_method' => 'manual',
-                    'verification_provider' => null,
-                    'verification_reference' => null,
-                    'verified_at' => null,
-                    'verification_meta' => null,
-                ]);
-                return $existing->fresh();
-            }
-
-            return VendorKycDocument::query()->create([
-                'vendor_kyc_profile_id' => $profile->id,
-                'document_type' => $documentType,
+            $attributes = [
                 'file_path' => $storedName,
-                'storage' => config('filesystems.disks.default') ?? 'public',
+                'storage' => VendorKycDocument::PRIVATE_DISK,
                 'original_name' => $file->getClientOriginalName(),
                 'mime_type' => $file->getClientMimeType(),
                 'file_size' => $file->getSize(),
                 'status' => VendorKycDocument::STATUS_PENDING,
+                'review_note' => null,
                 'verification_method' => 'manual',
-            ]);
+                'verification_provider' => null,
+                'verification_reference' => null,
+                'verified_at' => null,
+                'verification_meta' => null,
+            ];
+
+            if ($existing === null) {
+                return VendorKycDocument::query()->create([
+                    'vendor_kyc_profile_id' => $profile->id,
+                    'document_type' => $documentType,
+                    ...$attributes,
+                ]);
+            }
+
+            $this->deleteStoredDocument($existing);
+            $existing->update($attributes);
+
+            return $existing->fresh();
         });
+    }
+
+    public function findDocument(VendorKycProfile $profile, int $documentId): ?VendorKycDocument
+    {
+        return VendorKycDocument::query()
+            ->where('vendor_kyc_profile_id', $profile->id)
+            ->find($documentId);
+    }
+
+    public function findDocumentById(int $documentId): ?VendorKycDocument
+    {
+        return VendorKycDocument::query()->find($documentId);
+    }
+
+    public function openDocument(VendorKycDocument $document): ?StreamedResponse
+    {
+        if (! $document->isPrivate()) {
+            return null;
+        }
+
+        $disk = Storage::disk(VendorKycDocument::PRIVATE_DISK);
+        $path = $this->privateDocumentPath($document);
+
+        if (! $disk->exists($path)) {
+            return null;
+        }
+
+        return $disk->response($path, $document->original_name ?: basename($path), [
+            'Content-Type' => $document->mime_type ?: 'application/octet-stream',
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
+    public function movePublicDocumentsToPrivate(): int
+    {
+        $moved = 0;
+
+        VendorKycDocument::query()->where('storage', 'public')->each(function (VendorKycDocument $document) use (&$moved): void {
+            $source = Storage::disk('public');
+            $legacyPath = self::DOC_DIR.$document->file_path;
+
+            if (! $source->exists($legacyPath)) {
+                return;
+            }
+
+            $targetName = $document->vendor_kyc_profile_id.'/'.$document->file_path;
+            Storage::disk(VendorKycDocument::PRIVATE_DISK)->put(self::DOC_DIR.$targetName, $source->get($legacyPath));
+            $document->update(['file_path' => $targetName, 'storage' => VendorKycDocument::PRIVATE_DISK]);
+            $source->delete($legacyPath);
+            $moved++;
+        });
+
+        return $moved;
+    }
+
+    private function storePrivateDocument(VendorKycProfile $profile, UploadedFile $file): string
+    {
+        $extension = strtolower($file->getClientOriginalExtension() ?: 'bin');
+        $name = $profile->id.'/'.now()->toDateString().'-'.uniqid().'.'.$extension;
+
+        Storage::disk(VendorKycDocument::PRIVATE_DISK)->put(self::DOC_DIR.$name, $file->get());
+
+        return $name;
+    }
+
+    private function deleteStoredDocument(VendorKycDocument $document): void
+    {
+        if ($document->isPrivate()) {
+            Storage::disk(VendorKycDocument::PRIVATE_DISK)->delete($this->privateDocumentPath($document));
+
+            return;
+        }
+
+        $this->deleteFile(dir: self::DOC_DIR.$document->storage.'/', file: $document->file_path);
+    }
+
+    private function privateDocumentPath(VendorKycDocument $document): string
+    {
+        return self::DOC_DIR.$document->file_path;
     }
 
     public function verifyPanOnline(VendorKycProfile $profile, array $input = []): array
@@ -204,7 +297,6 @@ class VendorKycService extends BaseService
                 'online_consent_at' => in_array($consent, ['Y','y','1',1,true], true) ? ($profile->online_consent_at ?? now()) : $profile->online_consent_at,
             ];
             $profile->update($updates);
-            // mark/link PAN document as online-verified when successful
             if ($status === 'verified') {
                 $doc = $profile->documents()->where('document_type', self::DOC_PAN)->first();
                 if ($doc) {
@@ -409,7 +501,6 @@ class VendorKycService extends BaseService
         foreach ($req['profile_fields']['required'] as $field) {
             if ($field === 'pan_number' && $this->isPanSatisfied($profile)) continue;
             if (in_array($field, ['bank_account_name','bank_name','bank_account_no','bank_ifsc'], true) && $this->isBankSatisfied($profile)) {
-                // still require core bank fields present
             }
             if (empty($profile->{$field})) $missing[] = $field;
         }
@@ -417,7 +508,6 @@ class VendorKycService extends BaseService
             $missing[] = 'gst_number';
         }
 
-        // documents: required unless satisfied by online verification where applicable
         $present = $profile->documents()->pluck('document_type')->all();
         foreach ($req['documents'] as $doc) {
             if (!($doc['required'] ?? false)) continue;
@@ -433,7 +523,6 @@ class VendorKycService extends BaseService
     protected function isPanSatisfied(VendorKycProfile $profile): bool
     {
         if (($profile->pan_verification_status ?? '') === 'verified') return true;
-        // manual doc present is handled in document check
         return false;
     }
 
@@ -461,14 +550,14 @@ class VendorKycService extends BaseService
                 $qq->where('legal_name', 'like', "%{$search}%")
                    ->orWhere('trade_name', 'like', "%{$search}%")
                    ->orWhere('gst_number', 'like', "%{$search}%")
-                   ->orWhere('pan_number', 'like', "%{$search}%")
+                   ->orWhere('pan_number_index', VendorKycProfile::panIndex($search))
                    ->orWhereHas('seller', fn($s) => $s->where('f_name','like',"%{$search}%")->orWhere('l_name','like',"%{$search}%")->orWhere('email','like',"%{$search}%")->orWhere('phone','like',"%{$search}%"));
             });
         }
         return $q->latest('submitted_at')->latest('id')->paginate($limit);
     }
 
-    public function review(VendorKycProfile $profile, string $action, ?string $note, int $adminId): array
+    public function review(VendorKycProfile $profile, string $action, ?string $note, int $adminId, ?string $ipAddress = null): array
     {
         $from = $profile->status;
         $action = strtolower($action);
@@ -486,7 +575,7 @@ class VendorKycService extends BaseService
             return ['ok' => false, 'message' => translate('Reason/note is required')];
         }
 
-        DB::transaction(function () use ($profile, $action, $to, $from, $note, $adminId) {
+        DB::transaction(function () use ($profile, $action, $to, $from, $note, $adminId, $ipAddress) {
             $updates = [
                 'status' => $to,
                 'reviewed_at' => now(),
@@ -496,6 +585,15 @@ class VendorKycService extends BaseService
             ];
             $profile->update($updates);
             $this->logReview($profile, $action, 'admin', $adminId, $from, $to, $note);
+            $this->auditLogService->record(
+                action: 'vendor_kyc.'.$action,
+                actorType: AuditLogService::ACTOR_ADMIN,
+                actorId: $adminId,
+                subject: $profile,
+                oldValues: ['status' => $from],
+                newValues: ['status' => $to, 'note' => $note],
+                ipAddress: $ipAddress,
+            );
 
             if ($action === 'approve') {
                 $this->syncOnApprove($profile, $adminId);

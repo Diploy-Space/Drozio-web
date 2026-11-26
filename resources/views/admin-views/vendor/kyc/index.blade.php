@@ -50,7 +50,7 @@
                                 <td>{{ $profile->shop->name ?? $profile->trade_name ?? '-' }}</td>
                                 <td>
                                     <div>{{ $profile->legal_name ?? '-' }}</div>
-                                    <small class="text-muted">{{ translate('GST') }}: {{ $profile->gst_number ?? '-' }} | {{ translate('PAN') }}: {{ $profile->pan_number ?? '-' }}</small>
+                                    <small class="text-muted">{{ translate('GST') }}: {{ $profile->gst_number ?? '-' }} | {{ translate('PAN') }}: {{ $profile->maskedPanNumber() ?? '-' }}</small>
                                 </td>
                                 <td><span class="badge badge-soft-info">{{ translate(ucwords(str_replace('_',' ',$profile->status))) }}</span></td>
                                 <td>{{ $profile->submitted_at ? $profile->submitted_at->format('Y-m-d H:i') : '-' }}</td>
