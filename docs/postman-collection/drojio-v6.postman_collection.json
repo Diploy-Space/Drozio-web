@@ -3020,6 +3020,446 @@
                     }
                 }
             ]
+        },
+        {
+            "name": "Wholesale Fulfilment",
+            "item": [
+                {
+                    "name": "GET /api/v6/wholesale/orders/{orderId}/dispatch-document",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/dispatch-document",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "dispatch-document"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/fulfilment",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/fulfilment",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "fulfilment"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"method\": \"local_transport\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/wholesale/orders/{orderId}/fulfilment-options",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/fulfilment-options",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "fulfilment-options"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/local-dispatch",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/local-dispatch",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "local-dispatch"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/wholesale/orders/{orderId}/shipment",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/shipment",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "shipment"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/shiprocket/book",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/shiprocket/book",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "shiprocket",
+                                "book"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"weight_kg\": \"0.01\",\n    \"length_cm\": \"1\",\n    \"breadth_cm\": \"1\",\n    \"height_cm\": \"1\",\n    \"note\": \"note\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/shiprocket/quote",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/shiprocket/quote",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "shiprocket",
+                                "quote"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"weight_kg\": \"0.01\",\n    \"length_cm\": \"1\",\n    \"breadth_cm\": \"1\",\n    \"height_cm\": \"1\",\n    \"note\": \"note\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/warehouse-pickup",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/warehouse-pickup",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "warehouse-pickup"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"warehouse_name\": \"warehouse name\",\n    \"warehouse_address\": \"warehouse address\",\n    \"contact_phone\": \"contact phone\",\n    \"hold_days\": \"1\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/warehouse-pickup/{pickupId}/release",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/warehouse-pickup/:pickupId/release",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "warehouse-pickup",
+                                ":pickupId",
+                                "release"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "pickupId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"code\": 1,\n    \"receiver_name\": \"receiver name\",\n    \"receiver_phone\": \"receiver phone\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/wholesale/transporters",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{seller_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/transporters",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "transporters"
+                            ],
+                            "variable": [],
+                            "query": []
+                        }
+                    }
+                }
+            ]
         }
     ]
 }

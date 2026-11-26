@@ -536,3 +536,83 @@ Generated from the live route table and request classes by `php artisan drojio:a
   - `is_enabled` (required) - boolean
   - `rate_percent` (required) - number, min:0, max:100
 
+## Wholesale Fulfilment
+
+### `GET /api/v6/wholesale/orders/{orderId}/dispatch-document`
+
+- Auth: Vendor app token
+- Feature flag: `wholesale_fulfilment`
+
+### `POST /api/v6/wholesale/orders/{orderId}/fulfilment`
+
+- Auth: Vendor app token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_fulfilment`
+- Body (JSON):
+  - `method` (required) - string, in:local_transport,shiprocket,warehouse_pickup
+
+### `GET /api/v6/wholesale/orders/{orderId}/fulfilment-options`
+
+- Auth: Vendor app token
+- Feature flag: `wholesale_fulfilment`
+
+### `POST /api/v6/wholesale/orders/{orderId}/local-dispatch`
+
+- Auth: Vendor app token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_fulfilment`
+
+### `GET /api/v6/wholesale/orders/{orderId}/shipment`
+
+- Auth: Customer or vendor token
+- Feature flag: `wholesale_fulfilment`
+
+### `POST /api/v6/wholesale/orders/{orderId}/shiprocket/book`
+
+- Auth: Vendor app token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_fulfilment`
+- Body (JSON):
+  - `weight_kg` (required) - number, min:0.01, max:5000
+  - `length_cm` (optional) - number, min:1, max:500
+  - `breadth_cm` (optional) - number, min:1, max:500
+  - `height_cm` (optional) - number, min:1, max:500
+  - `note` (optional) - string, max:300
+
+### `POST /api/v6/wholesale/orders/{orderId}/shiprocket/quote`
+
+- Auth: Vendor app token
+- Feature flag: `wholesale_fulfilment`
+- Body (JSON):
+  - `weight_kg` (required) - number, min:0.01, max:5000
+  - `length_cm` (optional) - number, min:1, max:500
+  - `breadth_cm` (optional) - number, min:1, max:500
+  - `height_cm` (optional) - number, min:1, max:500
+  - `note` (optional) - string, max:300
+
+### `POST /api/v6/wholesale/orders/{orderId}/warehouse-pickup`
+
+- Auth: Vendor app token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_fulfilment`
+- Body (JSON):
+  - `warehouse_name` (optional) - string, max:150
+  - `warehouse_address` (optional) - string, max:500
+  - `contact_phone` (optional) - string, regex:/^\+?[0-9]{7,15}$/
+  - `hold_days` (optional) - integer, min:1, max:60
+
+### `POST /api/v6/wholesale/orders/{orderId}/warehouse-pickup/{pickupId}/release`
+
+- Auth: Vendor app token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_fulfilment`
+- Body (JSON):
+  - `code` (required) - integer, digits:6
+  - `receiver_name` (required) - string, max:120
+  - `receiver_phone` (required) - string, regex:/^\+?[0-9]{7,15}$/
+
+### `GET /api/v6/wholesale/transporters`
+
+- Auth: Vendor app token
+- Feature flag: `wholesale_fulfilment`
+

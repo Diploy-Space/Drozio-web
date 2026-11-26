@@ -21,6 +21,7 @@ class ApiDocsGenerator
         'Rewards' => ['api/v6/rewards'],
         'Order Events' => ['api/v6/orders/{orderId}/events'],
         'Creator Commerce' => ['api/v6/creator', 'api/v6/drojio/vendor/products'],
+        'Wholesale Fulfilment' => ['api/v6/wholesale/orders', 'api/v6/wholesale/transporters'],
     ];
 
     private const AUTH = [
@@ -168,6 +169,10 @@ class ApiDocsGenerator
 
         if (str_ends_with($uri, '/events')) {
             return ['label' => 'Customer, vendor or rider token', 'variable' => 'customer_token'];
+        }
+
+        if (str_ends_with($uri, '/shipment')) {
+            return ['label' => 'Customer or vendor token', 'variable' => 'customer_token'];
         }
 
         return ['label' => 'None', 'variable' => null];

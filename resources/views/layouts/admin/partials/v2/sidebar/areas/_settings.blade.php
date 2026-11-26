@@ -222,6 +222,10 @@
                 <span class="v2-nav-btn"><span class="v2-nav-label">{{ translate('Creator Commerce') }}</span></span>
                 <div class="v2-nav-right"><button class="v2-pin-btn" type="button" data-pin="creator-commerce" aria-label="Pin"></button></div>
             </a>
+            <a class="v2-nav-item {{ Request::is('admin/wholesale/fulfilment*') ? 'v2-is-active' : '' }}" data-item="wholesale-fulfilment" href="{{ route('admin.wholesale.fulfilment.index') }}">
+                <span class="v2-nav-btn"><span class="v2-nav-label">{{ translate('Wholesale Fulfilment') }}</span></span>
+                <div class="v2-nav-right"><button class="v2-pin-btn" type="button" data-pin="wholesale-fulfilment" aria-label="Pin"></button></div>
+            </a>
         </div>
     </div>
 @endif
