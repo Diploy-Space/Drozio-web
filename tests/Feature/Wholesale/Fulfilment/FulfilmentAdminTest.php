@@ -96,7 +96,7 @@ class FulfilmentAdminTest extends TestCase
 
     public function test_settings_are_validated_saved_and_audited(): void
     {
-        $payload = ['enabled_methods' => ['warehouse_pickup'], 'pickup_hold_days' => 14, 'warehouse_name' => 'North Hub', 'warehouse_address' => '9 Ring Road', 'warehouse_phone' => '9811100000', 'max_dispatch_document_mb' => 8];
+        $payload = ['enabled_methods' => ['warehouse_pickup'], 'pickup_hold_days' => 14, 'warehouse_name' => 'North Hub', 'warehouse_address' => '9 Ring Road', 'warehouse_phone' => '9811100000', 'max_dispatch_document_mb' => 8, 'advance_percent' => 30, 'max_receipt_mb' => 4];
 
         $this->asAdmin()->post(route('admin.wholesale.fulfilment.settings.save'), array_merge($payload, ['pickup_hold_days' => 400]))->assertSessionHasErrors('pickup_hold_days');
         $this->asAdmin()->post(route('admin.wholesale.fulfilment.settings.save'), array_merge($payload, ['enabled_methods' => ['teleport']]))->assertSessionHasErrors('enabled_methods.0');

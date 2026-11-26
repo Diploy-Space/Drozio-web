@@ -42,6 +42,14 @@
                         <label class="form-label">{{ translate('Warehouse phone') }}</label>
                         <input type="text" name="warehouse_phone" class="form-control" value="{{ old('warehouse_phone', $settings['warehouse_phone']) }}">
                     </div>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ translate('Advance required (%)') }}</label>
+                        <input type="number" step="0.01" min="0" max="100" name="advance_percent" class="form-control" value="{{ old('advance_percent', $settings['advance_percent']) }}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">{{ translate('Maximum receipt size (MB)') }}</label>
+                        <input type="number" min="1" max="20" name="max_receipt_mb" class="form-control" value="{{ old('max_receipt_mb', $settings['max_receipt_mb']) }}" required>
+                    </div>
                     <div class="col-12 d-flex justify-content-end">
                         <button type="submit" class="btn btn--primary">{{ translate('Save') }}</button>
                     </div>

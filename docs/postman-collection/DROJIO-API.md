@@ -538,6 +538,30 @@ Generated from the live route table and request classes by `php artisan drojio:a
 
 ## Wholesale Fulfilment
 
+### `GET /api/v6/wholesale/grns/{grnId}`
+
+- Auth: Customer or vendor token
+- Feature flag: `wholesale_grn`
+
+### `GET /api/v6/wholesale/grns/{grnId}/attachments/{attachmentId}`
+
+- Auth: Customer or vendor token
+- Feature flag: `wholesale_grn`
+
+### `POST /api/v6/wholesale/grns/{grnId}/disputes`
+
+- Auth: Customer access token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_grn`
+- Body (JSON):
+  - `reason` (required) - string, min:10, max:1000
+
+### `POST /api/v6/wholesale/grns/{grnId}/submit`
+
+- Auth: Customer access token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_grn`
+
 ### `GET /api/v6/wholesale/orders/{orderId}/dispatch-document`
 
 - Auth: Vendor app token
@@ -556,11 +580,46 @@ Generated from the live route table and request classes by `php artisan drojio:a
 - Auth: Vendor app token
 - Feature flag: `wholesale_fulfilment`
 
+### `GET /api/v6/wholesale/orders/{orderId}/grns`
+
+- Auth: Customer or vendor token
+- Feature flag: `wholesale_grn`
+
+### `POST /api/v6/wholesale/orders/{orderId}/grns`
+
+- Auth: Customer access token
+- Header: `Idempotency-Key` (optional)
+- Feature flag: `wholesale_grn`
+- Body (JSON):
+  - `warehouse_name` (optional) - string, max:150
+  - `receiver_name` (required) - string, max:120
+  - `receiver_phone` (required) - string, regex:/^\+?[0-9]{7,15}$/
+  - `received_at` (optional) - date, before_or_equal:now
+  - `remarks` (optional) - string, max:500
+  - `items` (required) - array, min:1, max:200
+  - `attachments` (optional) - array, max:8
+
 ### `POST /api/v6/wholesale/orders/{orderId}/local-dispatch`
 
 - Auth: Vendor app token
 - Header: `Idempotency-Key` (optional)
 - Feature flag: `wholesale_fulfilment`
+
+### `POST /api/v6/wholesale/orders/{orderId}/payment-evidence`
+
+- Auth: Customer access token
+- Header: `Idempotency-Key` (required)
+- Feature flag: `wholesale_payment_verification`
+
+### `GET /api/v6/wholesale/orders/{orderId}/payment-evidence/{evidenceId}/receipt`
+
+- Auth: Customer access token
+- Feature flag: `wholesale_payment_verification`
+
+### `GET /api/v6/wholesale/orders/{orderId}/payment-plan`
+
+- Auth: Customer access token
+- Feature flag: `wholesale_payment_verification`
 
 ### `GET /api/v6/wholesale/orders/{orderId}/shipment`
 

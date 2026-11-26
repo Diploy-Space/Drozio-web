@@ -6,6 +6,8 @@ use App\Http\Controllers\RestAPI\v6\BaseApiController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Modules\Wholesale\app\Services\New\FulfilmentService;
+use Modules\Wholesale\app\Services\New\GrnService;
+use Modules\Wholesale\app\Services\New\PaymentService;
 use Modules\Wholesale\app\Services\New\WarehousePickupService;
 
 abstract class WholesaleApiController extends BaseApiController
@@ -35,6 +37,16 @@ abstract class WholesaleApiController extends BaseApiController
             WarehousePickupService::REASON_EXPIRED => translate('This pickup has expired'),
             WarehousePickupService::REASON_LOCKED => translate('Too many wrong codes. Ask support to unlock this pickup'),
             WarehousePickupService::REASON_CODE_MISMATCH => translate('The pickup code does not match'),
+            PaymentService::REASON_ORDER_CLOSED => translate('This order can no longer be paid'),
+            PaymentService::REASON_FULLY_PAID => translate('This order is already fully paid'),
+            PaymentService::REASON_EXCEEDS_BALANCE => translate('The amount is more than the balance that is still due'),
+            PaymentService::REASON_DUPLICATE_UTR => translate('This UTR has already been submitted'),
+            GrnService::REASON_NOT_DISPATCHED => translate('Goods can be received only after the order is dispatched'),
+            GrnService::REASON_UNKNOWN_LINE => translate('One of the items does not belong to this order'),
+            GrnService::REASON_DUPLICATE_LINE => translate('An order line appears more than once'),
+            GrnService::REASON_OVER_ORDERED => translate('The dispatched quantity exceeds what was ordered'),
+            GrnService::REASON_WRONG_STATE => translate('This goods receipt cannot be changed that way'),
+            GrnService::REASON_DISPUTE_OPEN => translate('A dispute is already open for this goods receipt'),
             default => translate('This request could not be completed'),
         };
 

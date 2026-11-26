@@ -4,6 +4,12 @@
             <a class="nav-link {{ Request::is('admin/wholesale/fulfilment') ? 'active' : '' }}" href="{{ route('admin.wholesale.fulfilment.index') }}">{{ translate('Fulfilments') }}</a>
         </li>
         <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/wholesale/fulfilment/payments*') ? 'active' : '' }}" href="{{ route('admin.wholesale.fulfilment.payments.index') }}">{{ translate('Finance Verification') }}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ Request::is('admin/wholesale/fulfilment/grns*') ? 'active' : '' }}" href="{{ route('admin.wholesale.fulfilment.grns.index') }}">{{ translate('Goods Receipts') }}</a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link {{ Request::is('admin/wholesale/fulfilment/transporters*') ? 'active' : '' }}" href="{{ route('admin.wholesale.fulfilment.transporters.index') }}">{{ translate('Transporters') }}</a>
         </li>
         <li class="nav-item">

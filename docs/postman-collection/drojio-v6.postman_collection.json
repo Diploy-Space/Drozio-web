@@ -3025,6 +3025,175 @@
             "name": "Wholesale Fulfilment",
             "item": [
                 {
+                    "name": "GET /api/v6/wholesale/grns/{grnId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/grns/:grnId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "grns",
+                                ":grnId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "grnId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/wholesale/grns/{grnId}/attachments/{attachmentId}",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/grns/:grnId/attachments/:attachmentId",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "grns",
+                                ":grnId",
+                                "attachments",
+                                ":attachmentId"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "grnId",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "attachmentId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/grns/{grnId}/disputes",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/grns/:grnId/disputes",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "grns",
+                                ":grnId",
+                                "disputes"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "grnId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"reason\": \"10\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/grns/{grnId}/submit",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/grns/:grnId/submit",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "grns",
+                                ":grnId",
+                                "submit"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "grnId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
                     "name": "GET /api/v6/wholesale/orders/{orderId}/dispatch-document",
                     "request": {
                         "method": "GET",
@@ -3149,6 +3318,93 @@
                     }
                 },
                 {
+                    "name": "GET /api/v6/wholesale/orders/{orderId}/grns",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/grns",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "grns"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/grns",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "optional"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/grns",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "grns"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"warehouse_name\": \"warehouse name\",\n    \"receiver_name\": \"receiver name\",\n    \"receiver_phone\": \"receiver phone\",\n    \"received_at\": \"2026-01-31\",\n    \"remarks\": \"remarks\",\n    \"items\": \"1\",\n    \"attachments\": []\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
                     "name": "POST /api/v6/wholesale/orders/{orderId}/local-dispatch",
                     "request": {
                         "method": "POST",
@@ -3186,6 +3442,127 @@
                                     "value": "1"
                                 }
                             ]
+                        }
+                    }
+                },
+                {
+                    "name": "POST /api/v6/wholesale/orders/{orderId}/payment-evidence",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            },
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}",
+                                "description": "required"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/payment-evidence",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "payment-evidence"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/wholesale/orders/{orderId}/payment-evidence/{evidenceId}/receipt",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/payment-evidence/:evidenceId/receipt",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "payment-evidence",
+                                ":evidenceId",
+                                "receipt"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "evidenceId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
+                        }
+                    }
+                },
+                {
+                    "name": "GET /api/v6/wholesale/orders/{orderId}/payment-plan",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{customer_token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/v6/wholesale/orders/:orderId/payment-plan",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "v6",
+                                "wholesale",
+                                "orders",
+                                ":orderId",
+                                "payment-plan"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "orderId",
+                                    "value": "1"
+                                }
+                            ],
+                            "query": []
                         }
                     }
                 },

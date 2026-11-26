@@ -16,6 +16,8 @@ class SettingsService
         'warehouse_address' => '',
         'warehouse_phone' => '',
         'max_dispatch_document_mb' => 5,
+        'advance_percent' => 0,
+        'max_receipt_mb' => 5,
     ];
 
     public function __construct(private readonly BusinessSettingService $businessSettingService) {}
